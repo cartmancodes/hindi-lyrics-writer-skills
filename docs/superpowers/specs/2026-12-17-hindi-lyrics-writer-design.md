@@ -207,7 +207,8 @@ P4 [C]  bars 7-8   ...
 
 **Phrase rules**
 - A phrase must match what a listener hears as one line. Break at rests of a beat or more and after held notes.
-- For music-decoder takes, also break at chord-span boundaries. In hook 0674 the phrases line up with the 2-bar chord spans. The builder confirms this on the top-20 hooks of 2026-12-15 before relying on it.
+- Merge any phrase of fewer than 3 notes into its neighbour.
+- Phrases do not follow chord spans. Checked on five composer hooks while planning: hook 0674 phrases as 7, 5, 7 and 7 notes, rhythms A B A C, and its last phrase starts on a two-note pickup.
 - `--phrase-bars` overrides the guess.
 
 ### `fit_check.py`
