@@ -1,0 +1,211 @@
+---
+name: hindi-lyrics-writer
+description: Use when writing, fitting or reviewing Hindi or Hinglish song lyrics - lyrics for a melody or MIDI file (including music-decoder compose takes and pop-rap renders), a mukhda and antaras from an idea, desi hip-hop or pop-rap verses, or checking a Hindi lyric's syllable fit, rhyme, grammar, register and singability.
+---
+
+# Hindi lyrics writer
+
+## Overview
+
+Fit the tune first: one spoken syllable per note, lines that end where phrases end, and content words a singer can hold on the held notes and the peak, all checked by script rather than by eye. Then write the way a Hindi lyricist would: compose in everyday Hindustani (never translate English), rhyme on the root before any repeated tail, keep gender and तू/तुम/आप right, and show a situation instead of naming an emotion or reaching for a cliché.
+
+The songwriter's ear is the final judge. Say what you checked and how; never claim a line "sings well" or "rhymes" without the evidence.
+
+## The four uses
+
+| Use | Input it needs | What you hand back |
+|---|---|---|
+| **Fit lyrics to a melody** | A music-decoder take folder (holding `composition.mid`), its parent folder, or any `.mid` file; plus the brief | A mukhda (and antaras if the melody has them) that passes `fit_check.py`, on the lyric sheet |
+| **Pop-rap song** | The take folder plus its pop-rap render JSON (`metadata.style == "pop-rap"`); plus the brief | The mukhda for the hook sections, a rap verse sized to the verse's bars and tempo, and the outro from the mukhda's first half |
+| **Concept, no melody** | An idea, a mood, a situation; plus the brief | A mukhda and two antaras in a steady meter a composer can set, with the matra count of every line |
+| **Review** | A Hindi or Hinglish lyric; its melody if there is one | Every problem, named by type, with the line, the reason and a fix that still fits |
+
+## Running the scripts
+
+Paths are relative to this skill's base directory, written here as `<skill-dir>`. Always run the scripts through the interpreter, never by bare path. They need Python 3.9+ and nothing else.
+
+```bash
+python3 <skill-dir>/scripts/melody_map.py SOURCE [--production RENDER.json] --json > map.json
+python3 <skill-dir>/scripts/fit_check.py map.json lyric.txt
+```
+
+**`melody_map.py SOURCE`** reads a take folder, its parent (when it holds one take) or a `.mid` file.
+- Without `--json` it prints the map for reading: key, tempo, bars, chords per bar when `composition.json` is present, then each phrase with its syllable count, a rhythm letter, and per note its bar and beat, length in beats, length class (`short`, `medium`, `long`, `held`), `strong` beat and pitch. Phrases that share a letter share a rhythm.
+- `--production RENDER.json` adds the pop-rap form: each section's bars, what it carries, and a rap syllable budget per bar for the verse (relaxed 8, typical 12, dense 16).
+- `--track NAME|INDEX` picks the melody track if the guess is wrong (the output says which track it chose and why). `--phrase-bars N` forces phrase length.
+- Read the text form once, then keep the `--json` form for `fit_check.py`.
+
+**`fit_check.py MAP.json|SOURCE LYRIC.txt`** checks a lyric file against the map (it also accepts the take folder or `.mid` directly).
+
+The lyric file holds one line per phrase:
+
+```
+[Mukhda]
+P1: छत पे बाँ-धे तार
+P2: बँध ग-या सा-मान
+# comments and blank lines are skipped
+```
+
+- `P1:` labels are optional; `[Mukhda]`-style headers and `#` comments are skipped.
+- Split syllables with `-` inside a word and spaces between words. Split the **spoken** form, after schwa deletion: सम-झा (sam-jhaa), not स-म-झा; धड़-कन (dhad-kan), not ध-ड़-क-न.
+- `_` is one more note carrying the previous syllable (a melisma): `शाम_` fills two notes.
+
+Exit codes: **0** every line fits its phrase; **1** a syllable count is wrong, or the number of lines differs from the number of phrases; **2** an input error (a bad path, an unreadable file).
+
+Only the count can fail a lyric. The rest of the output is advisory, to read by ear:
+- **Held notes**, sorted into "holds well" and "sing it to check";
+- **Same-rhythm lines**, compared at their openings and endings;
+- **Strong beats**, the share of heavy and light syllables on them;
+- **Line endings by rhythm letter**, for you to judge the rhyme (the script never judges it).
+
+Write the lyric file in Devanagari and trust that reading. A Roman file can weigh short nasal vowels and यह, वह, कह differently ([pronunciation.md](pronunciation.md#the-romanization-house-style)).
+
+**Quote the output; don't eyeball.** Every claim about the melody or the fit (note counts, which note is held, where a phrase starts, whether a syllable holds) comes from `melody_map.py` or `fit_check.py` output, quoted. If you have not run the script, say so.
+
+## Workflow
+
+1. **Find the input.**
+   - A take folder or MIDI file: run `melody_map.py`.
+   - A pop-rap render: run it with `--production` and note the form.
+   - Lyrics to review: read them, and map their melody if there is one.
+   - Only a concept: no map.
+2. **Get the brief, asked once, in one message.**
+   - Singer's gender, or a duet: first-person verbs show it (मैं चला / मैं चली).
+   - Theme or story, and mood.
+   - Register: everyday Hindustani, Urdu-leaning, शुद्ध Hindi, or how much Hinglish.
+   - How the singer addresses the listener: तू, तुम or आप.
+   - Style: film, indie, pop or pop-rap.
+   - Any title or hook idea, and words to use or avoid.
+   - If the person says "just write": use stated defaults (everyday Hindustani, तुम, gender-neutral first person where Hindi allows it) and flag every line where gender shows. Put every default and assumption at the top of the answer: theme, mood, address, gender, style.
+3. **Plan the song.**
+   - Map phrases to lines, and repeated rhythms to parallel lines.
+   - Choose the hook phrase and the rhyme positions. The hook or title goes on the most prominent phrase: the highest held note, or the phrase that returns.
+   - Fix the situation before any word: the rasa, the trigger (a place, an hour, an object), the sign (what the body does) ([imagery-and-cliches.md](imagery-and-cliches.md#picking-the-songs-situation)).
+   - For pop-rap: mukhda for the hook, a 16-bar verse plan, an outro taken from the mukhda.
+4. **Draft line by line.**
+   - Write each line with its syllables split (ते-री गलि-यों → ते-री ग-लि-यों).
+   - Put content words on the held notes and the peak; let particles and postpositions take the quick notes.
+5. **Check.**
+   - Run `fit_check.py` until the syllable counts pass.
+   - Read its notes on held notes, line openings and endings, and strong beats by ear. Change a line only where singing it shows a real problem.
+   - Then run [the craft checklist](#the-craft-checklist): grammar and gender, register, idioms, clichés, rhyme quality, imagery, and whether the verse echoes the hook.
+6. **Refine.**
+   - Up to three passes: tighten, strengthen, ear ([Refinement passes](#refinement-passes)).
+   - Each pass re-runs the checks, and a log shows what changed.
+7. **Hand over the lyric sheet** ([format below](#the-lyric-sheet)).
+
+**Review mode** runs steps 1 and 5 on the given lyric and reports each problem with a fix. Name the fault by its type (suffix rhyme, cliché pair, calque, gender, count, function word on the peak) and do not soften it to "optional" or "also fits". A fault that sits well on the melody is still a fault. Then offer the revised lyric, re-checked with `fit_check.py`.
+
+**Rap verse.** The verse has no melody, so `fit_check.py` cannot check it. Write one line per bar, count spoken syllables per bar against the budget `--production` printed, and show the count beside each bar. Mark where the beat's 1 and 3 fall when the flow is unusual. See [hinglish-and-rap.md](hinglish-and-rap.md#rap-verse-craft).
+
+**Concept mode.** Write in a regular meter, show the matra count of each line, and give antara 2 the same line count, syllable counts and rhyme scheme as antara 1, since they share a tune ([craft-reference.md](craft-reference.md#meter-for-concept-only-songs)).
+
+## The lyric sheet
+
+```
+Song: <title> · C major · 102 bpm · melody: hook 0674, 8 bars
+Singer: female · addresses: तुम · register: everyday Hindustani
+
+[Mukhda] bars 1-8
+P1  <Devanagari line>
+    <romanized line, the same syllable split as the fit>
+    <English gloss>
+...
+Rhyme: P1/P3 ... · Hook phrase: P3
+Pronunciation notes: <only words a singer or AI singer could get wrong>
+For AI singers: give the Devanagari lines; <any per-word respellings>
+```
+
+- Fill the header from the map and the brief; with no melody, write "no melody" and the meter instead.
+- Every sung line has all three layers: Devanagari master, the house-style romanization ([pronunciation.md](pronunciation.md#the-romanization-house-style)), and the gloss. Never hand over Roman only.
+- After the sheet, paste the final `fit_check.py` run (or, for a rap verse, the per-bar counts; for concept mode, the matra counts).
+- State the singer's gender even when no line shows it ("Singer: male; no line marks gender").
+
+## Core rules
+
+| # | Rule | Reference |
+|---|---|---|
+| 1 | One spoken syllable per note, counted after schwa deletion; `_` for a melisma, never a filler word | [craft-reference.md: The procedure](craft-reference.md#the-procedure), [pronunciation.md: Schwa deletion](pronunciation.md#schwa-deletion) |
+| 2 | A held note holds well if its syllable ends in a long vowel or nasal with no coda, or its coda is all sonorants (म न ण ल र य व ङ ञ); otherwise sing it to check | [craft-reference.md: The procedure](craft-reference.md#the-procedure) |
+| 3 | The peak and the long holds carry content words. A function word there (है, हूँ, था, का, से, ना) is a word-choice fault even though it holds | [craft-reference.md: The procedure](craft-reference.md#the-procedure) |
+| 4 | Lines on the same rhythm letter match at their openings and endings | [craft-reference.md: The procedure](craft-reference.md#the-procedure) |
+| 5 | Off by a syllable: change the words, never stretch or squeeze a vowel; if no honest wording fits, tell the user | [craft-reference.md: Absorbing mismatches](craft-reference.md#absorbing-mismatches) |
+| 6 | Rhyme the qafiya, the word before any repeated tail. Suffix-only, same-word and function-word endings are not rhymes | [craft-reference.md: Rhyme](craft-reference.md#rhyme) |
+| 7 | No cliché carries a line: saturated words, stock phrases, guessable rhyme chains, Sufi words as seasoning | [imagery-and-cliches.md: Clichés](imagery-and-cliches.md#clichés) |
+| 8 | Show a trigger or a sign, not the emotion's name; a camera could film the line | [imagery-and-cliches.md: Freshness tests](imagery-and-cliches.md#freshness-tests) |
+| 9 | At most one traditional image as an anchor, turned by one of the seven moves | [imagery-and-cliches.md: Seven ways](imagery-and-cliches.md#seven-ways-to-update-an-old-image) |
+| 10 | Compose in everyday Hindustani at one register; never translate an English draft | [craft-reference.md: Register](craft-reference.md#register) |
+| 11 | Every first-person verb agrees with the singer's gender; ने-perfectives agree with the object | [craft-reference.md: Grammar](craft-reference.md#grammar) |
+| 12 | One address level per section; every imperative and possessive matches तू, तुम or आप | [craft-reference.md: Grammar](craft-reference.md#grammar) |
+| 13 | Idioms word-perfect: frozen nouns, inflecting verb, no blends, no English idiom carried across | [idioms.md: Rules](idioms.md#rules) |
+| 14 | English only in the slots where the persona would say it; Hindi grammar stays the frame | [hinglish-and-rap.md: Code-switching](hinglish-and-rap.md#code-switching) |
+| 15 | Rap: one line per bar, counted against the budget, rhymes on content words, a place and a narrator | [hinglish-and-rap.md: Rap verse craft](hinglish-and-rap.md#rap-verse-craft) |
+| 16 | A pop-rap hook is the title, 2 to 4 words, ending on a syllable a crowd can hold | [hinglish-and-rap.md: Hooks](hinglish-and-rap.md#hooks) |
+| 17 | Mukhda then antaras; antaras share a tune, so they share line count, syllables and rhyme scheme | [craft-reference.md: Song form](craft-reference.md#song-form) |
+| 18 | Devanagari is the master; one spelling per word, nuqta kept; romanization in the house style | [pronunciation.md: The lyric sheet's layers](pronunciation.md#the-lyric-sheets-layers) |
+| 19 | AI singers get the Devanagari only; respell just a word that fails | [pronunciation.md: AI singers](pronunciation.md#ai-singers) |
+| 20 | No copied lines. Quote at most two lines of a real song, credited (song, film or album, year, lyricist); mark original lines "(example)" | [imagery-and-cliches.md: Seven ways](imagery-and-cliches.md#seven-ways-to-update-an-old-image) (move 6) |
+
+## The craft checklist
+
+Run this in step 5, on every line, after `fit_check.py` exits 0. Write down what fails; don't just tick.
+
+1. **Fit, quoted.** Paste the `fit_check.py` result. Any "sing it to check" hold: sing it, then keep it or change it, and say which.
+2. **Peak and holds.** List the word on the highest held note and on every hold. Is each a content word? Is the hook or title on the most prominent phrase?
+3. **Gender.** Every first-person verb and self-description matches the singer (or the line is neutral and flagged). Every noun's adjective, possessive and participle agrees with it; after ने, the verb follows the object.
+4. **Address.** One of तू/तुम/आप per section; every imperative and possessive checked against it. A group takes तुम forms.
+5. **Other grammar.** Future is not subjunctive; न after an imperative urges, so forbid with मत; no copula tense clash (कल … है).
+6. **Register.** One dominant register; any word that jumps register has a reason. No textbook शुद्ध Hindi in a pop song. Nothing reads as translated English.
+7. **Idioms.** Each one word-perfect, the verb agreeing, no blend, no calque, and the meaning right in Hindi (not the English sense).
+8. **Clichés.** Check every content word against the saturated list, the stock phrases and the rhyme chains in [imagery-and-cliches.md](imagery-and-cliches.md#clichés). One familiar word in the hook is allowed; a cliché pair at the rhyme is not.
+9. **Rhyme.** For each rhyme pair, strip the repeated tail (the radif), then strip any grammatical ending. If nothing left rhymes, it is not a rhyme; rewrite, or say plainly that the lines don't rhyme. The type the mukhda sets (exact, close, open) holds for every antara.
+10. **Imagery.** Run the freshness tests: named emotion, camera, guessable rhyme, swap, stock image, voice.
+11. **Echo.** Does the verse or antara develop the hook's idea, and does the antara's last line lead back to the mukhda?
+12. **Hinglish** (if any). Each English word sits in a natural slot; no filler *baby*/*love*; no English cluster on a stressed note.
+13. **Claims.** Reread every sentence you wrote *about* the lyric (counts, rhymes, "open vowel", "fits"). Each must match the script output or the text. Cut any that don't.
+
+## Refinement passes
+
+Up to three passes, in this order. Each pass re-runs `fit_check.py` and the checklist, and stops early if nothing needs changing.
+
+1. **Tighten.** Cut filler and padding words added for the count (a stray बस, तू, ही, भी on a pickup). Move function words off strong beats and holds. Drop a copula if the line is clearer without it.
+2. **Strengthen.** Replace named emotions with a trigger or sign; replace a cliché or a guessable rhyme with a concrete noun; turn a suffix rhyme into a root rhyme; make sure the hook word sits on the peak.
+3. **Ear.** Sing each line at tempo. Listen for words that fuse into other words across a boundary, consonant pile-ups on quick notes, a "sing it to check" hold, and words an AI singer is likely to mangle (nuqta, retroflex, a stressed का/की).
+
+Keep a change log after the sheet:
+
+```
+Pass      Line  Before                 After                  Why
+strengthen P2   सब बँध गया है          बँध गया सामान          peak was on है; now a content noun
+```
+
+## Common mistakes
+
+These are what Claude wrote before this skill existed. Each fix is the rule that prevents it.
+
+| Mistake | Fix |
+|---|---|
+| Calling endings a rhyme when they are not: two particles (हो/हूँ), a shared final vowel on a particle (…हा/ना), the same word twice, or a verb tail (-ता है / -ता है, -ती नहीं / -ती नहीं) | Strip the radif and the grammatical ending; rhyme what is left, on content words. If you keep unrhymed lines, say they don't rhyme. Rule 6 |
+| Keeping or praising a cliché in a review because it rhymes or sits well on matched holds | A cliché pair is a fault wherever it lands. Name it and replace it with concrete nouns. Rules 7, 8 |
+| Stock lines throughout: रात/बात, हाथ/साथ, कहीं/नहीं, तन्हा, a talking चाँद, "लौट आओ", the monsoon kit, a city's prop list in order | Check the cliché lists word by word; one familiar anchor at most; one observed detail instead of a catalogue. Rules 7, 9 |
+| The melodic peak or a long hold spent on है, हूँ, हो or ना, then defended ("the verb shows who sings") | Content word on the peak and the holds. "Holds well" says it can be sung, not that it is worth singing. Rule 3 |
+| Describing the melody wrongly: a wrong note count, a pickup "half a beat" early, a long note called held, a stress on the wrong beat | Quote `melody_map.py`; never describe the melody from memory. [Running the scripts](#running-the-scripts) |
+| Calling a held syllable an "open vowel" when it ends in a stop (हाथ, साथ) | Quote `fit_check.py`'s held-note list. Rule 2 |
+| Claims about your own lines that the text contradicts ("about the same length", "couldn't check the bars") | Count, or run the script, before you claim. `--production` gives the pop-rap form and bars. Checklist item 13 |
+| A Roman-only sheet, or Devanagari with no romanization | Three layers for every line. Rule 18 |
+| A fixed idiom broken for a rhyme (an English noun swapped into सिर पर छत), or a calque (a Hindi verb used in the English idiom's sense) | Idioms word-perfect; check the Hindi meaning, not the English. Rule 13 |
+| A male singer assumed without saying so, or the gender never stated | Ask in the brief; if not given, write gender-neutral lines, flag the ones that show gender, and state it on the sheet. Rule 11 |
+| Unstated assumptions: a "half-time" beat, a theme, the address level | Put every assumption at the top of the answer. Workflow step 2 |
+| तू imperative to a group, subjunctive for future, post-verbal न that flips "don't" into "go on" | Checklist items 4 and 5 |
+| Concept-only lyrics with uneven lines and no meter | Count matras per line; antaras match line by line. Rule 17 |
+| A rap verse with no per-bar counts or flow marks | One line per bar, count beside it. Rule 15 |
+
+## Supporting files
+
+- [craft-reference.md](craft-reference.md): song form, writing to a tune, meter for concept-only songs, rhyme, register, grammar, alankar.
+- [imagery-and-cliches.md](imagery-and-cliches.md): picking the situation, the image bank, clichés and rhyme chains, freshness tests.
+- [idioms.md](idioms.md): idiom rules, seventeen techniques, an idiom bank by emotion.
+- [hinglish-and-rap.md](hinglish-and-rap.md): code-switching, hooks, rap verse craft, authenticity, slang.
+- [pronunciation.md](pronunciation.md): the sheet's layers, the romanization house style, minimal pairs, schwa deletion, AI singers.
+- [examples.md](examples.md): a worked fit on a composer hook, and before/after fixes.
+- `scripts/melody_map.py`, `scripts/fit_check.py`: run as shown in [Running the scripts](#running-the-scripts).
