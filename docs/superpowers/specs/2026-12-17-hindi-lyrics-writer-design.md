@@ -1,6 +1,6 @@
 # Hindi lyrics writer skill: design
 
-Date: 2026-12-17. Status: draft, waiting for the owner's approval.
+Date: 2026-12-17. Status: draft, reviewed by a builder check, waiting for the owner's approval.
 
 ## Why this exists
 
@@ -50,9 +50,9 @@ Other cases, in order of importance:
 
 1. **Fit.**
    - Every melody note gets exactly one syllable, unless the sheet marks a melisma.
-   - Held notes get syllables a singer can sustain.
+   - Held notes get syllables a singer can sustain cleanly.
    - Lines end where phrases end.
-   - Phrases with the same rhythm get lines with the same syllable count and the same pattern of long and short syllables.
+   - Phrases with the same rhythm get lines with the same syllable count, and with matching openings and endings.
    - The title or hook phrase sits on the most prominent phrase.
 2. **Hindi craft.**
    - Idiomatic Hindustani (the everyday Hindi-Urdu blend of film songs) at the register the brief asks for.
@@ -81,7 +81,7 @@ Other cases, in order of importance:
 ## Anti-goals (a failure even if everything "works")
 
 - Lines that read like translated English, or like textbook Sanskritized Hindi nobody sings.
-- Lines whose syllable counts are right but that cannot be sung: closed or short syllables on held notes, consonant pile-ups on fast notes.
+- Lines whose syllable counts are right but that a singer stumbles on, such as consonant pile-ups on fast notes, or a held note on a syllable the singer cannot sustain cleanly.
 - Wrong gender or honorifics.
 - A cliché in every line.
 - Copying lines from existing songs.
@@ -165,7 +165,8 @@ One skill, `hindi-lyrics-writer`, covers all four cases in v1. The repo name lea
 4. **Draft line by line.**
    - Write each line with its syllables split (ते-री गलि-यों → ते-री ग-लि-यों).
 5. **Check.**
-   - Run `fit_check.py` until it passes.
+   - Run `fit_check.py` until the syllable counts pass.
+   - Read its notes on held notes, line openings and endings, and strong beats by ear. Change a line only where singing it shows a real problem.
    - Then run the craft checklist: grammar and gender, register, idioms, clichés, rhyme quality, imagery, and whether the verse echoes the hook.
 6. **Refine.**
    - Up to three passes: tighten, strengthen, ear.
@@ -217,15 +218,27 @@ P4 [C]  bars 7-8   ...
 - `_` carries the previous syllable onto the next note (a melisma).
 
 **Checks**
+
+Only check 1 can fail a lyric. The others are notes to read by ear.
 1. Syllables (with `_`) equal notes, for every line.
-2. Held notes carry a heavy syllable: a long vowel, a nasal vowel, or a vowel closed by a consonant. A short open syllable (अ, इ, उ) on a held note is a warning.
-3. Lines that share a rhythm letter: report any whose long/short pattern differs.
-4. List the line-ending syllables by rhythm letter, for a rhyme review by eye. The script judges counts and weights, never rhyme quality.
+2. **Held notes.**
+   - The note says "holds well" when the held syllable ends in a long vowel, a nasal vowel, or म/न (other sonorants such as ल/र count too).
+   - It says "sing it to check" when the held syllable is a short open vowel (अ, इ, उ), or ends in a stop or a consonant cluster (रात, दर्द).
+   - Real songs hold रात and बात all the time, so this is never a failure.
+3. **Lines that share a rhythm letter.**
+   - Compare only their opening and closing syllables (long or short). The middle may vary.
+   - The research (film_song_craft.md §3 and poetic_forms_and_prosody.md §6) recommends this, citing a preliminary UCLA study of 16 film songs.
+4. **Strong beats.**
+   - Report the share of heavy syllables on strong beats against light ones.
+   - Real songs lean that way (about 56% vs 41% in the same study), but it is a tendency, not a rule.
+5. **Rhyme review by eye.**
+   - List the line-ending syllables by rhythm letter.
+   - The script never judges rhyme quality.
 
 **Output**
-- ✓ or ✗ per line, with counts.
+- ✓ or ✗ per line, with counts, then the notes.
 - An alignment view of each syllable under its note's length.
-- The exit code is nonzero on any count mismatch.
+- The exit code is nonzero only on a count mismatch.
 
 **Syllable weight**
 - Devanagari: ा ी ू े ै ो ौ, and the independent vowels आ ई ऊ ए ऐ ओ औ, are long; the inherent अ, ि and ु are short; ं and ँ mark nasals; a following consonant in the same syllable closes it.
@@ -269,7 +282,7 @@ For AI singers: give the Devanagari lines; <any per-word respellings>
 - **The skill.** Per superpowers:writing-skills, scenarios run first without the skill to record what goes wrong, then with it. Subagents run on Opus 5.5, per the owner.
   - Fit lyrics to hook 0674.
   - A 16-bar rap verse for the hook 0674 pop-rap render at 102 bpm.
-  - Review a seeded bad lyric: a gender error, a verb-tail rhyme, a cliché, a short syllable on a held note, and translated-English phrasing.
+  - Review a seeded bad lyric: a gender error, a verb-tail rhyme, a cliché, a line one syllable too long, and translated-English phrasing.
   - A concept-only mukhda and antara.
   - A "just give me something quick" request.
   - With the skill, `fit_check.py` must pass and the seeded faults must all be found.
@@ -295,6 +308,10 @@ For AI singers: give the Devanagari lines; <any per-word respellings>
 - This design lives in the new repo under `docs/superpowers/`.
 - CI for the script tests.
 - Release only after the owner's read-through.
+- `fit_check.py` fails a lyric only on syllable counts.
+  - Held-note syllables are sorted into "holds well" and "sing it to check", and never fail.
+  - Same-rhythm lines must match only at their openings and endings.
+  - Both follow the research rather than a stricter long-on-long rule that real songs don't keep.
 
 ## Left to the builder
 
