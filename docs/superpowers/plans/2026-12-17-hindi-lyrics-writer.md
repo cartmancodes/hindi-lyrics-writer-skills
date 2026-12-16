@@ -430,7 +430,15 @@ Rules for every file:
 
 - [ ] **Step 1: `craft-reference.md`.** Sections:
   - **Song form:** mukhda (the title usually in its first line), antaras, and the connector line back to the mukhda; the modern hook-first habit.
-  - **Writing to a tune:** dummy words; syllables to notes; schwa deletion and the syllable-counting procedure (written matras set the duration budget, spoken syllables set the note count); heavy syllables leaning to strong beats; holding on vowels and म/न.
+  - **Writing to a tune:**
+    - treat the melody like a composer's dummy;
+    - map syllables to notes;
+    - schwa deletion and the syllable-counting procedure (written matras set the duration budget, spoken syllables set the note count);
+    - heavy syllables leaning to strong beats;
+    - holding on vowels and म/न;
+    - absorbing mismatches with flexible particles (का के की से में है), spelling variants (मेरा/मिरा, एक/इक), and two shorts for one long;
+    - never stretching or squeezing a vowel to fit (कविता sung as कवीता);
+    - flagging a phrase that cannot be set cleanly instead of bending the Hindi.
   - **Meter for concept-only songs:** matra rules; doha, chaupai and geetika as templates; behr basics; Rekhta's taqti tool.
   - **Rhyme:** the qafiya before the radif; root over suffix rhyme; Rekhta's three rhyme types; keep the opening couplet's type.
   - **Register:** bol-chaal; tatsam, Urdu and tadbhav, and what each does.
