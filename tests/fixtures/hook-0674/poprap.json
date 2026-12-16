@@ -1,0 +1,150 @@
+{
+  "metadata": {
+    "title": "Hook 0674 pop-rap",
+    "verse_style": null,
+    "key": "C",
+    "tempo_bpm": 102.0,
+    "duration_s": 144.2964705882353,
+    "sections": [
+      "Intro",
+      "Hook 1",
+      "Verse",
+      "Hook 2",
+      "Outro"
+    ],
+    "notes": "composer file composition.mid",
+    "percussion": [],
+    "credits": [],
+    "style": "pop-rap",
+    "lead": "guitar",
+    "beat": "trap",
+    "mp3_guard_passes": 0
+  },
+  "master": {
+    "integrated_lufs": -10.593052270579548,
+    "true_peak_dbtp": -1.9312753900477646,
+    "gain_db": 3.698830372339053,
+    "limiter_max_reduction_db": 2.899561305229574,
+    "limiter_p95_reduction_db": 1.7474834392882532,
+    "iterations": 4
+  },
+  "qc": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "format",
+        "passed": true,
+        "value": "44100 Hz, PCM_24, 2 ch, 144.30 s",
+        "expected": "44100 Hz, PCM_24, 2 ch, 144.30 s"
+      },
+      {
+        "name": "loudness (WAV)",
+        "passed": true,
+        "value": "-10.59 LUFS",
+        "expected": "-10.5 +-0.3 LU"
+      },
+      {
+        "name": "true peak (WAV)",
+        "passed": true,
+        "value": "-1.93 dBTP",
+        "expected": "at or below -1.93"
+      },
+      {
+        "name": "loudness (MP3)",
+        "passed": true,
+        "value": "-10.59 LUFS",
+        "expected": "-10.5 +-0.3 LU"
+      },
+      {
+        "name": "true peak (MP3)",
+        "passed": true,
+        "value": "-1.30 dBTP",
+        "expected": "at or below -1.00"
+      },
+      {
+        "name": "samples at full scale (MP3)",
+        "passed": true,
+        "value": "0",
+        "expected": "0"
+      },
+      {
+        "name": "first sound above -60 dBFS",
+        "passed": true,
+        "value": "120 ms",
+        "expected": "120 +-10 ms"
+      },
+      {
+        "name": "peak of the last 50 ms",
+        "passed": true,
+        "value": "-90 dBFS",
+        "expected": "below -80"
+      },
+      {
+        "name": "DC offset",
+        "passed": true,
+        "value": "0.00013",
+        "expected": "under 0.001"
+      },
+      {
+        "name": "section RMS (dBFS)",
+        "passed": null,
+        "value": "-19.4, -11.3, -12.7, -11.1, -13.2",
+        "expected": "no reference master"
+      },
+      {
+        "name": "stereo correlation",
+        "passed": true,
+        "value": "0.92",
+        "expected": "at least 0.75"
+      },
+      {
+        "name": "mono fold-down",
+        "passed": true,
+        "value": "-0.2 dB",
+        "expected": "within -1 dB"
+      },
+      {
+        "name": "L/R correlation below 110 Hz",
+        "passed": true,
+        "value": "0.999",
+        "expected": "0.99 or more"
+      },
+      {
+        "name": "tempo from audio",
+        "passed": true,
+        "value": "102.0 BPM",
+        "expected": "102.0 +-0.5 BPM"
+      },
+      {
+        "name": "beat jitter",
+        "passed": null,
+        "value": "12.6 ms",
+        "expected": "not checked: half-time trap (see drum grid)"
+      },
+      {
+        "name": "last beat of a section vs its last bar",
+        "passed": true,
+        "value": "1.17, 0.93, 0.74, 0.96",
+        "expected": "0.85-1.05 where the groove continues"
+      },
+      {
+        "name": "next section's first beat vs that bar",
+        "passed": true,
+        "value": "2.23, 0.97, 3.14, 0.94",
+        "expected": "0.9-1.1 where the groove continues"
+      },
+      {
+        "name": "octave bands, verses (dB)",
+        "passed": null,
+        "value": "-16.2, -15.0, -18.4, -21.7, -28.4, -31.3, -33.2, -31.6, -28.6, -28.2",
+        "expected": "no reference master"
+      },
+      {
+        "name": "drum grid",
+        "passed": true,
+        "value": "222 of 222 hits on a 16th note",
+        "expected": "all, within +-3 ms"
+      }
+    ]
+  }
+}
