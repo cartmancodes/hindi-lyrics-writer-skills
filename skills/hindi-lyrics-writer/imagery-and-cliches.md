@@ -52,7 +52,7 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 
 | Image (Devanagari · house style · gloss) | What it signals | Status | How to use it now |
 |---|---|---|---|
-| सावन · saa-van · monsoon month | desire, longing, separation | worn as mood wallpaper | only as a concrete situation, or turned (below) |
+| सावन · saa-van · monsoon month | desire, longing, separation | worn when it only sets a mood | only as a concrete situation, or turned (below) |
 | बारिश, बरसात · baa-rish, bar-saat · the rains | the rain duet, union | worn | make it the city's rain: a flooded underpass, a shared auto-rickshaw |
 | चाँद · chaand · moon | the beloved's face, a far ideal | the most worn | set it against something small, or demote it |
 | तारे · taa-re · stars | vows, destiny | worn | replace with a small real promise |
@@ -65,13 +65,13 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 | काजल · kaa-jal · kohl | the eye's power | worn | — |
 | गजरा · gaj-raa · jasmine string | evening, scent | under-used | — |
 | बसंत · ba-sant · spring | renewal, yellow, kites | under-used | kites, exam season |
-| गली · ga-lee · lane | the beloved's lane | worn in romance; reborn in rap as one's own "gully" | flip whose lane it is |
-| आँगन · aan-gan · courtyard | the parents' home | nostalgic | the city version is the terrace: water tanks, clotheslines, secret calls |
-| चौखट · chau-khat · threshold | the edge of home and honour | alive if literal | a doorbell, a nameplate |
-| परदेस · par-des · away from home | the absent husband, the migrant | archetypal; update the medium | Gulf or metro migration, video calls, time zones |
+| गली · ga-lee · lane | the beloved's lane | worn in romance; reborn in rap as one's own "gully" | make it the singer's own lane |
+| आँगन · aan-gan · courtyard | the parents' home | nostalgic | move it up to the roof: the water tank, the drying line, a call nobody downstairs should hear |
+| चौखट · chau-khat · threshold | the edge of home and honour | alive if literal | the shoe rack outside a flat |
+| परदेस · par-des · away from home | the absent husband, the migrant | archetypal; update the medium | a son in Dubai, a daughter on night shifts, love squeezed into a video call |
 | डोली, बिदाई · do-lee, bi-daa-ee · bride's palanquin, farewell | the break from the natal home | the palanquin is worn; the farewell lives when the relationship is specific | a named father, a named friend |
 
-**Under-used city images** (an inference; no attested lyrics were found for them): the local train or metro, the tea stall, the phone screen, a rented room, the tiffin box, a traffic signal, a power cut. Use each as one concrete prop, never as a list. Amitabh Bhattacharya's tea-and-biscuit line came from watching people dip biscuits at a studio tea break, something "every Indian" can relate to ([Scroll.in, 2015](https://scroll.in/reel/800869/film-lyricist-amitabh-bhattacharya-if-we-write-what-we-find-in-everyday-usage-that-creates-a-connection)). Varun Grover deliberately brings in words "deemed unmusical", such as मछली (machh-lee, "fish"): "there is nothing like musical or unmusical" ([The Quint, 2024](https://www.thequint.com/lifestyle/art-and-culture/varun-grover-interview-films-cinema)).
+**Under-used city images** (an inference; no attested lyrics were found for them): the local train or metro, the tea stall, the phone screen, a rented room, the tiffin box, a traffic signal, a power cut. One of them in a line makes a scene; a roll-call of them makes a catalogue. Amitabh Bhattacharya's tea-and-biscuit line came from watching people dip biscuits at a studio tea break, something "every Indian" can relate to ([Scroll.in, 2015](https://scroll.in/reel/800869/film-lyricist-amitabh-bhattacharya-if-we-write-what-we-find-in-everyday-usage-that-creates-a-connection)). Varun Grover deliberately brings in words "deemed unmusical", such as मछली (machh-lee, "fish"): "there is nothing like musical or unmusical" ([The Quint, 2024](https://www.thequint.com/lifestyle/art-and-culture/varun-grover-interview-films-cinema)).
 
 ### Seven ways to update an old image
 
@@ -88,7 +88,7 @@ Images stay alive when they are concrete props in a specific situation, and go s
 5. **Relocate it.** Move a rural or courtly image to the city. The model is the rail simile in the *Masaan* couplet quoted under [Freshness tests](#freshness-tests).
    - (example) यहाँ कोयल नहीं, पाँच बजे का अलार्म कूकता है · ya-haan ko-yal na-hin, paanch ba-je kaa a-laarm kook-taa hai · "no koel here; the five o'clock alarm does the calling"
 6. **Quote it knowingly.** Borrow an old hook so the listener hears both songs at once. This needs a real song: check the old line in a lyrics archive and credit it. There is no original example for this move.
-7. **Flip the place.** The beloved's lane becomes the singer's own neighbourhood, as gully rap did with "Mere Gully Mein" (DIVINE featuring Naezy, 2015) ([Bandcamp Daily](https://daily.bandcamp.com/scene-report/indian-hip-hop-list), search summary).
+7. **Flip the place.** The beloved's lane becomes the singer's own neighbourhood, as gully rap did with "Mere Gully Mein" (DIVINE featuring Naezy; sources date it 2014 or 2015) ([Bandcamp Daily](https://daily.bandcamp.com/scene-report/indian-hip-hop-list), search summary).
    - (example) तेरी गली नहीं, ये मेरी गली है, यहाँ मेरा नाम चलता है · te-ree ga-lee na-hin, ye me-ree ga-lee hai, ya-haan me-raa naam chal-taa hai · "this isn't your lane, it's mine; my name counts here"
 
 Use at most one traditional image per song as an anchor, plus one or two concrete modern props.
@@ -105,19 +105,19 @@ Use at most one traditional image per song as an anchor, plus one or two concret
 
 A cliché fails when it does the work the situation should be doing. One familiar word in the hook is fine. A verse built of them is not.
 
-**Saturated words.** Never let these carry the weight of a line: दिल (dil), प्यार (pyaar), इश्क़ (ishq), मोहब्बत (mo-hab-bat), जान (jaan), नज़र (na-zar), ज़िंदगी (zin-da-gee), चाँद (chaand), दीवाना (dee-vaa-naa). The first group is sourced (corpus, Grover, Naik, Gulzar's moon). The romantic stock that follows is compiled from common practice, with no frequency data: सनम (sa-nam), क़सम (qa-sam), इंतज़ार (in-ta-zaar), तन्हाई (tan-haa-ee), जुदाई (ju-daa-ee), धड़कन (dhad-kan), साँसें (saan-sen), ख़्वाब (khvaab), मंज़िल (man-zil), आसमान (aas-maan), आँसू (aan-soo), दर्द (dard), ग़म (gham), सुकून (su-koon), and the monsoon set सावन, बारिश, बादल, भीगना (bheeg-naa, "to get soaked").
+**Saturated words.** Never let these carry the weight of a line: दिल (dil), प्यार (pyaar), इश्क़ (ishq), मोहब्बत (mo-hab-bat), जान (jaan), नज़र (na-zar), ज़िंदगी (zin-da-gee), चाँद (chaand), दीवाना (dee-vaa-naa). The first group is sourced (corpus, Grover, Naik, Gulzar's moon). The romantic stock that follows is compiled from common practice, with no frequency data: सनम (sa-nam, "beloved"), क़सम (qa-sam, "vow"), इंतज़ार (in-ta-zaar, "waiting"), तन्हाई (tan-haa-ee, "loneliness"), जुदाई (ju-daa-ee, "separation"), धड़कन (dhad-kan, "heartbeat"), साँसें (saan-sen, "breaths"), ख़्वाब (khvaab, "dream"), मंज़िल (man-zil, "destination"), आसमान (aas-maan, "sky"), आँसू (aan-soo, "tears"), दर्द (dard, "pain"), ग़म (gham, "sorrow"), सुकून (su-koon, "peace"), and the monsoon set सावन (saa-van, "monsoon month"), बारिश (baa-rish, "rain"), बादल (baa-dal, "cloud"), भीगना (bheeg-naa, "to get soaked").
 
 **Stock phrases** (compiled): दिल तोड़ना (dil tod-naa, "break a heart"), पहली नज़र (peh-lee na-zar, "first sight"), तेरे बिना (te-re bi-naa, "without you"), सात जनम (saat ja-nam, "seven lifetimes"), चाँद-तारे तोड़ लाना (chaand-taa-re tod laa-naa, "bring down the moon and stars"), तू ही मेरी दुनिया (too hee me-ree du-ni-yaa, "you are my world"), पल पल (pal pal, "every moment").
 
 **Predictable rhyme chains.** Flag a rhyme the listener can guess from the line before. Only the first and last chains are documented (Bhattacharya; "Kesariya"); the rest are compiled from common practice:
-1. दिल – मंज़िल – मुश्किल – क़ाबिल – शामिल – महफ़िल · dil, man-zil, mush-kil, qaa-bil, shaa-mil, meh-fil
-2. प्यार – यार – इंतज़ार – बेक़रार – बहार · pyaar, yaar, in-ta-zaar, be-qa-raar, ba-haar
-3. सनम – क़सम – ग़म – सितम – जनम · sa-nam, qa-sam, gham, si-tam, ja-nam
-4. रात – बात – साथ – हाथ – जज़्बात – बरसात · raat, baat, saath, haath, jaz-baat, bar-saat
-5. तन्हाई – जुदाई – रुसवाई – परछाई · tan-haa-ee, ju-daa-ee, rus-vaa-ee, par-chhaa-ee
-6. दीवाना – अफ़साना – ज़माना – बहाना · dee-vaa-naa, af-saa-naa, za-maa-naa, ba-haa-naa
-7. नज़र – असर – ख़बर – सफ़र · na-zar, a-sar, kha-bar, sa-far
-8. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
+1. दिल – मंज़िल – मुश्किल – क़ाबिल – शामिल – महफ़िल · dil, man-zil, mush-kil, qaa-bil, shaa-mil, meh-fil · heart, destination, hard, worthy, included, gathering
+2. प्यार – यार – इंतज़ार – बेक़रार – बहार · pyaar, yaar, in-ta-zaar, be-qa-raar, ba-haar · love, friend, waiting, restless, spring
+3. सनम – क़सम – ग़म – सितम – जनम · sa-nam, qa-sam, gham, si-tam, ja-nam · beloved, vow, sorrow, cruelty, lifetime
+4. रात – बात – साथ – हाथ – जज़्बात – बरसात · raat, baat, saath, haath, jaz-baat, bar-saat · night, talk, together, hand, feelings, rains
+5. तन्हाई – जुदाई – रुसवाई – परछाई · tan-haa-ee, ju-daa-ee, rus-vaa-ee, par-chhaa-ee · loneliness, separation, disgrace, shadow
+6. दीवाना – अफ़साना – ज़माना – बहाना · dee-vaa-naa, af-saa-naa, za-maa-naa, ba-haa-naa · crazy, tale, the world, excuse
+7. नज़र – असर – ख़बर – सफ़र · na-zar, a-sar, kha-bar, sa-far · gaze, effect, news, journey
+8. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan · stories, safes ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
 
 **Diagnose, then replace.** Work out what job the cliché is doing, then use the matching move. All replacement lines are (example).
 
@@ -187,7 +187,7 @@ Grover said he was struck by "the simple yet evocative metaphor of 'rail'".
 1. **Named emotion.** Does the line's weight rest on प्यार, दर्द, ग़म, इश्क़, तन्हाई, डर? Replace the word with a trigger (an object, place or hour) or a sign (something the body does).
 2. **Camera.** Could a camera film the line? If not, add one thing the listener can see, hear, smell or hold.
 3. **Guessable rhyme.** Can the rhyme word be guessed from the previous line? Rhyme on a concrete noun, move the rhyme inside the line, or drop rhyme for a passage, as Gulzar's free-verse "Mera Kuchh Saamaan" does.
-4. **A hundred songs.** Could this exact line sit in a hundred other songs? Add the singer's job, city, habit or object.
+4. **Swap.** Move the line into some other love song. If it fits there just as well, it belongs to no one; tie it to this singer's work, street, routine or belongings.
 5. **Stock image.** Does a सावन, चाँद, बादल, कोयल or गली do one of the seven moves above? If not, cut it or move it.
 6. **Voice.** Does the vocabulary match the character's speech, class and region? Manoj Muntashir says that when writing a song he is writing "95 per cent for the character" (quoted in [Pandey 2025](https://sarayutrust.org/wp-content/uploads/2025/09/ISLAMIC-ACCULTURATION-HINDI-FILM-SONGS_DARGAH-CULTURE.pdf)).
 7. **Register seam.** Does an English word, or a sudden Sanskrit or Persian one, break a soft line? See [craft-reference.md](craft-reference.md#register).

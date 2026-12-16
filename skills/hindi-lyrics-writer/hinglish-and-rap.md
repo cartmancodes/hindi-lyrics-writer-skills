@@ -13,13 +13,13 @@ Contents:
 
 ## Code-switching
 
-**Hindi is the frame; English goes into slots.** In Bollywood films, Hindi-grammar clauses with English words inserted are "the most common kind of clause"; whole English clauses occur but "tend to be quite formulaic, and less frequent" ([Cowie, Murty & Sinar, *English Language and Linguistics*, 2025](https://doi.org/10.1017/S1360674324000534)). That study is of film dialogue, not lyrics, but the slots carry over. Hindi keeps the word order, the postpositions (में, पे, से, को, का) and the verb endings. English fits in, from most to least natural:
-1. Everyday nouns people already say: phone, time, party, scene, photo.
-2. Adjectives: easy, difficult, beautiful.
-3. An English verb carried by a Hindi light verb: block कर दिया, choose कर.
-4. Hybrid words with a Hindi ending: *madamji*, *babyji*, *storiyaan* (the Hindi plural on "story") ([Kheria, 2023](https://www.questjournals.org/jrhss/papers/vol11-issue12/1112193198.pdf)).
-5. A short, fixed English tag or hook line.
-6. A whole English clause, which is the rarest.
+**Hindi is the frame; English goes into slots.** In Bollywood films, Hindi-grammar clauses with English words inserted are "the most common kind of clause"; whole English clauses occur but "tend to be quite formulaic, and less frequent" ([Cowie, Murty & Sinar, *English Language and Linguistics*, 2025](https://doi.org/10.1017/S1360674324000534)). That study is of film dialogue, not lyrics, but the slots carry over. The grammar stays Hindi: its word order, its postpositions (में, पे, से, को, का) and its verb endings. English then goes where it costs least, easiest first:
+1. A thing the listener already names in English every day (a phone, a selfie, a match).
+2. A describing word (easy, beautiful).
+3. An English action that a Hindi helper verb conjugates: call कर, delete कर दिया.
+4. An English word wearing a Hindi ending, such as *madamji*, *babyji* or *storiyaan*, "story" with the Hindi plural ([Kheria, 2023](https://www.questjournals.org/jrhss/papers/vol11-issue12/1112193198.pdf)).
+5. A ready-made English phrase used as a tag or the hook.
+6. A full English clause, which is the least common.
 
 (example) A natural switch:
 - तेरा मैसेज पढ़ा, पर रिप्लाई नहीं किया
@@ -36,7 +36,7 @@ The English nouns sit in Hindi word order, and रिप्लाई rides the H
 This is an English sentence with Hindi glue. Nobody talks like this.
 
 **How much English, measured.**
-- English in Bollywood lyrics rose from 3.15% of words in 2000 to 12.59% in 2015, and was highest in hit songs. The most frequent English words were *you, love, my, no, baby* ([Chandra et al., *Language in India*, 2016](https://languageinindia.com/nov2016/bollywoodhinglishsongs1.pdf); a romanized web corpus with a thin 2015 sample).
+- English in Bollywood lyrics rose from 3.15% of words in 2000 to 12.59% in 2015, and was highest in hit songs. The most frequent English words were *you, love, my, no, baby* ([Chandra et al., *Language in India*, 2016](https://languageinindia.com/nov2016/bollywoodhinglishsongs1.pdf); a corpus of 4,011 romanized songs from 2000 to 2015).
 - A 12-song student study found Bollywood party-rap songs at about 12% to 26% English words, and 5 of its 6 romantic songs at 0%; "Kesariya" had 1.14% ([Kheria, 2023](https://www.questjournals.org/jrhss/papers/vol11-issue12/1112193198.pdf)). One figure in that paper ("Lungi Dance", reported 54.6%) does not match its own counts, so treat the numbers as rough.
 
 So set the English share by the song:
@@ -72,7 +72,7 @@ The recipe (an inference from the titles above):
 - repeated many times;
 - ending on a syllable a crowd can hold and shout back.
 
-For the last point, use the hold rule in [craft-reference.md](craft-reference.md#writing-to-a-tune): open long vowels, nasal vowels and sonorant endings hold; a stop or a cluster does not.
+For the last point, use the hold rule in [craft-reference.md](craft-reference.md#writing-to-a-tune): a syllable "holds well" if it ends in a long or nasal vowel, or if everything after its vowel is a sonorant (m n l r y v); anything else is "sing it to check".
 
 (example) A hook that comes out of the verse below:
 - आधी रोटी · aa-dhee ro-tee · "half a roti"
@@ -87,7 +87,7 @@ Two words, both content words, ending on an open long vowel. In the hook-0674 tu
 
 ## Rap verse craft
 
-**Know the grid.** Given a production file, `melody_map.py` lays out a pop-rap form. For the test fixture hook-0674 at 102 bpm:
+**Know the grid.** Given the pop-rap render file, `python3 scripts/melody_map.py TAKE_DIR --production RENDER.json` adds a Form block to the map. This one is from a sample hook (hook-0674, the tune this skill is tested on) at 102 bpm:
 
 ```
 Form (pop-rap; the melody plays 2 times per hook section):
@@ -157,7 +157,7 @@ Regional markers that the research could confirm. Use one to three per persona a
 |---|---|---|
 | Mumbai, Bambaiya | अपुन · a-pun · "I, we"; तेरेको / मेरेको · te-re-ko / me-re-ko · "to you / to me"; कायको · kaay-ko · "why" | [Wikipedia: Bambaiya Hindi](https://en.wikipedia.org/wiki/Bambaiya_Hindi) |
 | Mumbai, Bambaiya | बिंदास · bin-daas · "carefree, fearless"; झकास · jha-kaas · "excellent"; भिडू · bhi-doo · "friend"; लफड़ा · laf-daa · "fight, trouble, affair"; वाट लगना · vaat lag-naa · "to be in deep trouble" | [Wikipedia: Bambaiya Hindi](https://en.wikipedia.org/wiki/Bambaiya_Hindi) |
-| Mumbai, gully rap | बंटाई · ban-taa-ee · "brother"; एक नंबर · ek nam-bar · "the best"; खोपचा · khop-chaa · "a hidden corner"; पांडु · paan-doo · "cop" (an insult) | [The Quint, 2019](https://www.thequint.com/neon/fun/ten-words-you-need-to-know-if-you-want-to-talk-like-a-gully-boy) |
+| Mumbai, gully rap | बंटाई · ban-taa-ee · "brother"; एक नंबर · ek nam-bar · "the best"; खोपचा · khop-chaa · "a hidden corner"; पांडु · paan-du · "cop" (an insult) | [The Quint, 2019](https://www.thequint.com/neon/fun/ten-words-you-need-to-know-if-you-want-to-talk-like-a-gully-boy) |
 | Delhi | ऐंवई · ain-va-ee · "for no reason"; मामा or ठुल्ला · maa-maa, thul-laa · "cop" (Mumbai says पांडु; the source is a light piece and unclear) | [Scroll.in, 2015](https://scroll.in/reel/800869/film-lyricist-amitabh-bhattacharya-if-we-write-what-we-find-in-everyday-usage-that-creates-a-connection); [The Quint](https://www.thequint.com/neon/fun/ten-words-you-need-to-know-if-you-want-to-talk-like-a-gully-boy) |
 | Haryanvi colour | धाकड़ · dhaa-kad · "tough, formidable" (a *Dangal* title) | [Business Standard](https://www.business-standard.com/article/news-ani/dangal-s-second-song-dhaakad-is-out-and-it-is-powerful-116112300357_1.html) |
 | Lucknow, Urdu courtesy | आप-level address; हुज़ूर · hu-zoor; जनाब · ja-naab; आदाब · aa-daab · a greeting; पहले आप · peh-le aap · "after you" | [Lucknow Pulse](https://lucknowpulse.com/lakhnawi-tehzeeb-and-nafasat); [Knocksense](https://www.knocksense.com/10-urdu-words-from-a-lucknowites-repertoire-that-you-need-to-add-to-your-vocabulary-now) |

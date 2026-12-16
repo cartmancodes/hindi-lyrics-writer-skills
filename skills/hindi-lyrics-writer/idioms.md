@@ -19,14 +19,16 @@ Contents:
 
 | Construction | The verb agrees with | (example) correct | Wrong |
 |---|---|---|---|
-| present, future, habitual | the subject | वो रोज़ मुँह फुलाती है · vo roz munh phu-laa-tee hai · "she sulks every day" (वो is a woman, so फुलाती) | वो रोज़ मुँह फुलाता है, for her |
+| present, future, habitual | the subject | वो रोज़ मुँह फुलाती है · vo roz mu~h phu-laa-tee hai · "she sulks every day" (वो is a woman, so फुलाती) | वो रोज़ मुँह फुलाता है, for her |
 | ने-perfective, unmarked object | the idiom's object noun | उसने आँखें फेर लीं · us-ne aan-khen pher leen · "he turned his eyes away" (आँखें, feminine plural) | उसने आँखें फेर लिया |
 | ने-perfective, feminine object | the idiom's object noun | बेटी ने घर की नाक रख ली · be-tee ne ghar kee naak rakh lee · "the daughter saved the family's face" (नाक, feminine) | नाक रख लिया |
 | ने-perfective, masculine object | the idiom's object noun | उसने ज़ख़्मों पर नमक छिड़का · us-ne zakh-mon par na-mak chhid-kaa · "she rubbed salt in the wounds" (नमक, masculine) | नमक छिड़की |
 | ने-perfective, object with को | nothing: default masculine singular | दादी ने पोती को कलेजे से लगाकर रखा · daa-dee ne po-tee ko ka-le-je se la-gaa-kar ra-khaa · "grandmother kept her granddaughter close to her heart" | रखी (wrong, even though दादी and पोती are both feminine) |
 | intransitive idiom | the idiom's own noun, not the person | उसका कलेजा फट गया · us-kaa ka-le-jaa phat ga-yaa · "her heart burst with grief"; मेरी हिम्मत टूट गई · me-ree him-mat toot ga-ee · "my courage broke" | उसकी कलेजा फट गई |
 
-Even published idiom lists slip here. SuccessCDS's example for आँखों में चर्बी छाना reads चर्बी छा गया; चर्बी (char-bee, "fat") is feminine, so it should be छा गई ([SuccessCDS](https://www.successcds.net/hindi/312-muhavare-arth-udaharan-vakya)). Genders behind the most common slips (standard grammar): दिल, जी, कलेजा, होश, कान, सिर, मुँह are masculine; आँख, नाक, जान, नज़र, धूल, आग, दाल, बात, हिम्मत are feminine.
+Even published idiom lists slip here. SuccessCDS's example for आँखों में चर्बी छाना reads चर्बी छा गया; चर्बी (char-bee, "fat") is feminine, so it should be छा गई ([SuccessCDS](https://www.successcds.net/hindi/312-muhavare-arth-udaharan-vakya)). Genders behind the most common slips (standard grammar):
+- masculine: दिल (dil, heart), जी (jee, heart, spirit), कलेजा (ka-le-jaa, liver, the gut's courage), होश (hosh, senses), कान (kaan, ear), सिर (sir, head), मुँह (mu~h, mouth, face)
+- feminine: आँख (aankh, eye), नाक (naak, nose, face), जान (jaan, life), नज़र (na-zar, gaze), धूल (dhool, dust), आग (aag, fire), दाल (daal, lentils), बात (baat, matter, word), हिम्मत (him-mat, courage)
 
 **Verb pairs that flip meaning.** The same noun with a different verb or voice can mean the opposite:
 - दिल टूटना / दिल तोड़ना (dil toot-naa / dil tod-naa): the heart breaks (intransitive: मेरा दिल टूटा) / to break someone's heart (transitive: तूने दिल तोड़ा). मैंने दिल टूटा is wrong.
@@ -51,10 +53,10 @@ Each idiom stays word-perfect, and the shared noun आँखें makes the rev
 | add fuel to the fire | आग में ईंधन डालना | आग में घी डालना · aag mein ghee daal-naa · "pour ghee on the fire" | [Chegg India](https://www.cheggindia.com/hi/hindi-muhavare/) |
 | get cold feet, panic | ठंडे पैर | हाथ-पाँव फूलना · haath-paanv phool-naa · "hands and feet swell" | [LearnCBSE](https://www.learncbse.in/cbse-class-10-hindi-b-vyaakaran-muhaavare/) |
 | apple of my eye | मेरी आँख का सेब | आँखों का तारा · aan-khon kaa taa-raa · "star of the eyes" | [LearnCBSE](https://www.learncbse.in/cbse-class-10-hindi-b-vyaakaran-muhaavare/) |
-| piece of cake | केक का टुकड़ा | बाएँ हाथ का खेल · baa-en haath kaa khel · "a left-hand game" | general usage, not confirmed in a fetched list |
-| on cloud nine | नौवें बादल पर | सातवें आसमान पर होना · saat-ven aas-maan par ho-naa · "to be in the seventh sky" | general usage, not confirmed in a fetched list |
+| piece of cake | केक का टुकड़ा | बाएँ हाथ का खेल · baa-en haath kaa khel · "a left-hand game" | standard idiom |
+| on cloud nine | नौवें बादल पर | ख़ुशी से सातवें आसमान पर होना · khu-shee se saat-ven aas-maan par ho-naa · "to be in the seventh sky with joy" | general usage |
 
-Check the last two in a मुहावरा कोश (idiom dictionary) before relying on them.
+Say the joy: दिमाग़ सातवें आसमान पर होना (di-maag saat-ven aas-maan par ho-naa, "the mind in the seventh sky") means being arrogant, not happy.
 
 **Checklist for every idiom in a draft:**
 1. Word-perfect, with no synonym or English swap and the noun's number unchanged.
@@ -102,7 +104,7 @@ Hindi film songs have used idioms the same few ways for seventy years. Amitabh B
 The song is a head-massage seller's jingle: सर चकराना and दिल डूबना get a literal cure.
 
 **T6. Bend the proverb to the singer.** Change who the proverb is about and keep its picture. *Sargam* (1950) turned बूढ़ी घोड़ी लाल लगाम ("old mare, red bridle") masculine to aim it at a man ([Liddle](https://madhulikaliddle.com/2020/02/02/ten-of-my-favourite-muhaavara-lokokti-songs/)).
-- (example) रैप न आए तो बीट टेढ़ी · raip na aa-e to beet te-dhee · "can't rap, so the beat's crooked", bent from नाच न जाने आँगन टेढ़ा ("can't dance, calls the courtyard crooked")
+- (example) सौ चूहे खाके बिल्ला हज को चला · sau choo-he khaa-ke bil-laa haj ko cha-laa · "the tomcat ate a hundred mice and set off on the Hajj", the proverb's बिल्ली (she-cat) made a बिल्ला to aim it at a man who has suddenly turned pious; the cat, the mice and the pilgrimage stay
 
 **T7. Stack proverbs for rhyme and patter.** Liddle notes "Begaani Shaadi…" uses its proverb mainly as rhyme, and *Adhikar* (1954) stacks two. Good for comic songs and diss verses.
 - (example) ऊँची दुकान, फीका पकवान; नाम बड़े और दर्शन छोटे · oon-chee du-kaan, phee-kaa pak-vaan; naam ba-de aur dar-shan chho-te · "tall shop, bland sweets; big name, small show"
@@ -143,7 +145,7 @@ The risk is an accidental rude word across a word boundary. Sing every line at t
 
 ## Idiom bank
 
-Every entry below appears in a published idiom list or source with this meaning. Source key:
+Every entry below appears with this meaning in a published idiom list, in Liddle's article on proverb songs, on Wikipedia's Bambaiya page, or (one proverb) in a research paper. Source key:
 - [L] [LearnCBSE](https://www.learncbse.in/cbse-class-10-hindi-b-vyaakaran-muhaavare/)
 - [S] [SuccessCDS, 312 muhavare](https://www.successcds.net/hindi/312-muhavare-arth-udaharan-vakya)
 - [C] [Chegg India, हिंदी मुहावरे](https://www.cheggindia.com/hi/hindi-muhavare/)
@@ -167,7 +169,7 @@ Common idioms that were not confirmed in a list (for example दिल चुर
 | होश उड़ जाना | hosh ud jaa-naa | to be stunned | [BD] |
 | मन में लड्डू फूटना | man mein lad-doo phoot-naa | secret glee | [L] |
 | फूला न समाना | phoo-laa na sa-maa-naa | to be overjoyed | [L] |
-| मुँह फुलाना | munh phu-laa-naa | to sulk | [L] |
+| मुँह फुलाना | mu~h phu-laa-naa | to sulk | [L] |
 | आँखें चुराना | aan-khen chu-raa-naa | to avoid someone's eyes (shyness, guilt) | [L] |
 
 ### Longing and waiting
@@ -186,8 +188,8 @@ Common idioms that were not confirmed in a list (for example दिल चुर
 | Idiom | House style | Meaning | Source |
 |---|---|---|---|
 | आँखें फेर लेना | aan-khen pher le-naa | to turn cold | [S] |
-| मुँह मोड़ना | munh mod-naa | to turn away from, abandon | [S] |
-| मुँह में राम बगल में छुरी | munh mein raam ba-gal mein chhu-ree | Ram on the lips, a knife under the arm: hypocrisy | [S] [M] |
+| मुँह मोड़ना | mu~h mod-naa | to turn away from, abandon | [S] |
+| मुँह में राम बगल में छुरी | mu~h mein raam ba-gal mein chhu-ree | Ram on the lips, a knife under the arm: hypocrisy | [S] [M] |
 | कान भरना | kaan bhar-naa | to poison someone's mind with gossip | [L] [S] |
 | हाथ धो बैठना | haath dho baith-naa | to lose something for good | [S] |
 | ज़ख़्मों पर नमक छिड़कना | zakh-mon par na-mak chhi-dak-naa | to rub salt in the wounds | [S] |
@@ -204,12 +206,12 @@ Common idioms that were not confirmed in a list (for example दिल चुर
 | नाक रख लेना | naak rakh le-naa | to save face | [L] |
 | नाक पर मक्खी न बैठने देना | naak par mak-khee na baith-ne de-naa | to brook no slight | [S] |
 | ज़मीन पर पाँव न पड़ना | za-meen par paanv na pad-naa | giddy with joy or pride | [L] |
-| अपने मुँह मियाँ मिट्ठू बनना | ap-ne munh mi-yaan mit-thoo ban-naa | to blow one's own trumpet | [C] |
+| अपने मुँह मियाँ मिट्ठू बनना | ap-ne mu~h mi-yaan mit-thoo ban-naa | to blow one's own trumpet | [C] |
 | गाल बजाना | gaal ba-jaa-naa | to brag emptily | [S] |
 | आँखों में चर्बी छाना | aan-khon mein char-bee chhaa-naa | to be blinded by arrogance (चर्बी is feminine: छा गई) | [S] |
 | दाँत खट्टे करना | daant khat-te kar-naa | to beat soundly | [L] |
 | धूल चाटना | dhool chaat-naa | to be defeated | [C] |
-| मुँह की खाना | munh kee khaa-naa | to suffer a humiliating defeat | [L] |
+| मुँह की खाना | mu~h kee khaa-naa | to suffer a humiliating defeat | [L] |
 | छाती पर साँप लोटना | chhaa-tee par saanp lot-naa | to burn with envy | [L] |
 
 ### Struggle, hustle, money
@@ -250,7 +252,7 @@ Common idioms that were not confirmed in a list (for example दिल चुर
 |---|---|---|---|
 | दाँत काटी रोटी | daant kaa-tee ro-tee | a very close friendship | [S] |
 | चोली-दामन का साथ | cho-lee-daa-man kaa saath | an inseparable bond | [S] |
-| हाथ बँटाना | haath ban-taa-naa | to help with the work | [S] |
+| हाथ बँटाना | haath ba~-taa-naa | to help with the work | [S] |
 | हाथ थामना | haath thaam-naa | to support someone | [L] |
 
 ### Anger, fear, defiance
@@ -264,7 +266,7 @@ Common idioms that were not confirmed in a list (for example दिल चुर
 | आग में घी डालना | aag mein ghee daal-naa | to inflame a quarrel | [C] |
 | सिर उठाना | sir u-thaa-naa | to rebel | [L] |
 | सिर पर ख़ून सवार होना | sir par khoon sa-vaar ho-naa | to be in a murderous rage | [L] |
-| कलेजा मुँह को आना | ka-le-jaa munh ko aa-naa | to be terrified | [C] |
+| कलेजा मुँह को आना | ka-le-jaa mu~h ko aa-naa | to be terrified | [C] |
 | हाथ-पाँव फूलना | haath-paanv phool-naa | to panic | [L] |
 
 ### Irony, humour, put-downs

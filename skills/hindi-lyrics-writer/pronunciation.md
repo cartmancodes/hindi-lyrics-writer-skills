@@ -1,6 +1,6 @@
 # Pronunciation, script and the lyric sheet
 
-This file covers how a Hindi lyric is written down so that a human singer and an AI singing tool both pronounce it as intended. It defines the layered lyric sheet (a Devanagari master line, a singer's romanization, an English gloss), the romanization house style that every example in this skill uses, the sound contrasts that change meaning, schwa deletion, and what to give AI singers such as Suno and Udio. The house style is built to agree with `scripts/fit_check.py`, so a romanized lyric file and a Devanagari one get the same syllable weights.
+This file covers how a Hindi lyric is written down so that a human singer and an AI singing tool both pronounce it as intended. It defines the layered lyric sheet (a Devanagari master line, a singer's romanization, an English gloss), the romanization house style that every example in this skill uses, the sound contrasts that change meaning, schwa deletion, and what to give AI singers such as Suno and Udio. The house style is built to agree with `scripts/fit_check.py` as far as Roman letters can, but the Devanagari master is the reference: run `fit_check.py` on the Devanagari line and trust that reading. The two can differ on short nasal vowels and on यह, वह and कह ([Nasal vowels](#nasal-vowels), [Consonants](#consonants)).
 
 Contents:
 1. [The lyric sheet's layers](#the-lyric-sheets-layers)
@@ -51,16 +51,18 @@ The style follows the loose convention Hindi artists already use in titles (*aa*
 | ओ ो | o | long | रोज़ · roz · "every day" |
 | औ ौ | au | long | मौसम · mau-sam · "season" |
 | ऋ ृ | ri | short | कृपा · kri-paa · "grace" |
+| ऑ ॉ | o | long | कॉफ़ी · ko-fee · "coffee" |
 
 Rules:
 - **Double every long आ ई ऊ, at the end of a word too:** meraa, teree, zindagee, aansoo. Artists often write a final long vowel single (mera, zindagi). This style does not, because `fit_check.py` reads a single a, i or u as short, and a singer should see the length.
 - **e, o, ai and au are always long.** They need no doubling. `fit_check.py` reads e and o as long and any two-letter vowel as long, so it agrees.
+- **ऑ (ॉ), the open o of English "off", is written o** and is long, as `fit_check.py` reads both ॉ and o. The pronunciation note names it where the quality matters: "बॉस (bos): ऑ, open o".
 - **a, i and u are always short.** Never write a single a for आ: kyaa (क्या), not kya.
 
 ### Nasal vowels
 
-- Write **n** after the vowel, as Hindi romanization usually does ([Autunes](https://www.autunes.com/blog/devanagari-vs-romanized-hindi-lyrics-for-ai-songs); artist practice such as "Baarishein"): hain, mein, main, nahin, kahaan, aankhen, hoon.
-- Write **~** instead of n where an n would be read as a real consonant that changes the word or its weight. That means after a short vowel (ha~s "laugh!" against hans "swan") and where n spells another word (maa~ "mother" against maan "respect"). In `fit_check.py`, `~` is ignored, so ha~ is read as the light syllable it is.
+- Write **n** after the vowel, as Hindi romanization usually does ([Autunes](https://www.autunes.com/blog/devanagari-vs-romanized-hindi-lyrics-for-ai-songs); artist practice such as "Baarishein"): hain, mein, main, nahin, kahaan, aankhen, hoon. The research behind this skill suggested a tilde (ã) for the singer's line and the trailing n only for AI respellings. This style uses n on the singer's line as well, for three reasons: it stays ASCII, it is what singers already read in artist titles, and `fit_check.py` reads a Roman n as heavy and holdable, the same verdict it gives the Devanagari long nasal vowel.
+- Write **~** instead of n where an n would be read as a real consonant that changes the word or its weight. That means after a short vowel (ha~s "laugh!" against hans "swan") and where n spells another word (maa~ "mother" against maan "respect"). `fit_check.py` ignores `~`, so it reads Roman ha~ as light and "sing it to check", while it reads Devanagari हँ as heavy and "holds well". Trust the Devanagari reading for note setting. (For meter, हँ is still 1 matra; see [craft-reference.md](craft-reference.md#meter-for-concept-only-songs).)
 - An anusvara before a consonant is a real nasal consonant: write the n or m you hear (hin-dee, gan-gaa, cham-paa).
 
 Fixed pairs, never blurred ([Autunes](https://www.autunes.com/blog/devanagari-vs-romanized-hindi-lyrics-for-ai-songs) maps mai/main to मैं and hain to हैं):
@@ -77,9 +79,9 @@ Fixed pairs, never blurred ([Autunes](https://www.autunes.com/blog/devanagari-vs
 
 - Aspirates take h: kh gh chh jh th dh ph bh. **ph is an aspirated p, not f; th is an aspirated dental t, not English "th"** ([Wikipedia: Devanagari transliteration](https://en.wikipedia.org/wiki/Devanagari_transliteration)).
 - च = ch, छ = chh, श and ष = sh, ज्ञ = gy (gyaan), व = v.
-- **Retroflex consonants are unmarked in the singer's line:** t, th, d, dh, n for ट ठ ड ढ ण; r and rh for the flaps ड़ ढ़ (bad-aa, padh-naa). Most informal romanization does the same ([Wikipedia: Devanagari transliteration](https://en.wikipedia.org/wiki/Devanagari_transliteration)). The **pronunciation note** marks them, in capitals: TooTaa (टूटा), Dar (डर), baRaa (बड़ा).
+- **Retroflex consonants are unmarked in the singer's line:** t, th, d, dh, n for ट ठ ड ढ ण, and d and dh for the flaps ड़ ढ़ too (ba-daa, padh-naa). Most informal romanization does the same ([Wikipedia: Devanagari transliteration](https://en.wikipedia.org/wiki/Devanagari_transliteration)). The **pronunciation note** marks them, in capitals: TooTaa (टूटा), Dar (डर), and R and Rh for the flaps: baRaa (बड़ा), paRh-naa (पढ़ना).
 - **Nuqta sounds:** z for ज़, f for फ़, q for क़. ख़ and ग़ are written kh and gh, like ख and घ, and the pronunciation note names the nuqta: "gham: ग़, a throat fricative, not घ".
-- यह and वह are written as spoken: ye, vo. `fit_check.py` drops a final h after a vowel (yeh reads as ye), so either spelling scans the same.
+- यह and वह are written as spoken: ye, vo. In Roman, `fit_check.py` drops a final h after a vowel, so ye and yeh both read "holds well". In Devanagari it counts the written ह as a closing consonant, so यह, वह and कह come out "sing it to check" on a held note. Trust the Devanagari reading and sing the word before you keep it on a hold.
 
 ### Spelling the spoken form
 
@@ -168,12 +170,12 @@ No controlled test compares scripts on Suno or Udio. What exists is vendor advic
 - Paste only the Devanagari master into the lyrics box. Suno "reads lyrics literally" and does not support IPA ([pronunciation guide on GitHub](https://github.com/bitwize-music-studio/claude-ai-music-skills/blob/main/reference/suno/pronunciation-guide.md), a practitioner guide), so a romanized helper line in the same box may get sung.
 - Put a language statement in the style prompt, such as "Hindi vocals" ([HookGenius](https://hookgenius.app/learn/suno-hindi-prompts/), a vendor).
 
-**Respell only a word that fails.** Draft and generate in Devanagari, listen, and retype only the failing word ([Autunes](https://www.autunes.com/blog/devanagari-vs-romanized-hindi-lyrics-for-ai-songs), a vendor). A fix ladder for one bad word, assembled from those sources:
-1. Regenerate two or three takes.
-2. Respell that word in the other script. If romanized, use doubled long vowels and, for nasal vowels, the trailing n (main, hain, nahin), since that is how romanized Hindi conventionally writes them.
-3. Hyphenate it for a held note.
-4. Swap in a synonym that fits the same notes.
-5. Accept that some contrasts may not come out, and use a human singer for release.
+**Respell only a word that fails.** Draft and generate in Devanagari, listen, and retype only the failing word ([Autunes](https://www.autunes.com/blog/devanagari-vs-romanized-hindi-lyrics-for-ai-songs), a vendor). When one word comes out wrong, change as little as you can, cheapest first (an order put together from the sources above):
+- Generate again a few times; the same spelling often comes out right on a later take.
+- If it still fails, retype just that word in the other script. In Roman letters, double the long vowels and end a nasal vowel with n (main, hain, nahin), the spelling romanized Hindi readers expect.
+- If the word sits on a long note, split it with hyphens.
+- Failing that, replace it with a word of the same syllable shape.
+- Some sounds may never come out right. Mark the word for a human singer before release.
 
 Romanized Hindi words that are also English words (main, man, hai, to, do, par, bus) are the likeliest to be sung with English sounds. That is an inference from "reads literally", not a tested finding.
 
@@ -192,4 +194,4 @@ A vendor adds that stressing small words such as का and की "gives the ga
 (example) pronunciation note for a sheet:
 - ग़म (gham, "sorrow"): ग़ is a throat fricative, not घ.
 - टूटा (too-taa, TooTaa, "broken"): both t's retroflex.
-- For AI singers: give the Devanagari lines. If ग़म still comes out as घम, swap in दुख (dukh, "sorrow"), which fits the same note.
+- For AI singers: give the Devanagari lines. If ग़म still comes out as घम, swap in दुख (dukh, "sorrow"), which has the same one-syllable shape. On a held note, check it first: `fit_check.py` marks ग़म "holds well" but दुख "sing it to check", because the kh does not sustain.
