@@ -228,7 +228,7 @@ The map dict is the contract `fit_check.py` reads:
     - a folder with exactly one subfolder holding `composition.mid` → that subfolder;
     - otherwise exit 2.
   - **Quantize** starts and lengths to the nearest 0.25 beat.
-  - **Length classes,** in beats: short < 0.75; medium < 1.5; long < 2.5; held ≥ 2.5.
+  - **Length classes,** in beats: short < 0.75; medium ≤ 1.5; long < 2.5; held ≥ 2.5.
   - **Strong beats:** beat 1 of the bar, plus the middle beat when the numerator is even (beats 1 and 3 in 4/4).
   - **Track choice:**
     - `--track` (a name, or a 0-based index);
