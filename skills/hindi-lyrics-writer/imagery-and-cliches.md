@@ -75,14 +75,15 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 
 ### Taken images
 
-These props are taken: the ones this skill uses as examples, plus पारा. Writers who read this skill reach for them first, so they turn up in song after song. Never make one of them the song's title or its central image:
+Any prop in a line this skill marks "(example)" (every Hindi line in [examples.md](examples.md) is one), or in an under-used row or list above, is taken. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image. Among them:
 - छाता, छतरी · chhaa-taa, chhat-ree · umbrella
 - चाय · chaay · tea, the tea stall
 - फ़ोन · fon · phone, a phone screen lighting up
 - चार्जर · chaar-jar · charger
 - मेट्रो, लोकल · met-ro, lo-kal · metro, local train
 - राशन की दुकान · raa-shan kee du-kaan · ration shop
-- पारा · paa-raa · mercury: the temperature, or a temper
+- बत्ती गुल · bat-tee gul · power cut
+- टिफ़िन · ti-fin · tiffin box
 
 "It's on the under-used list" is not a reason. That list says what film songs lack, not what is still free here. Take the object from this song's situation: the one this character owns and no example in this skill names.
 

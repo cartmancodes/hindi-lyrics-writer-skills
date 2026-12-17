@@ -82,7 +82,7 @@ Write the lyric file in Devanagari and trust that reading. A Roman file can weig
    - Map phrases to lines, and repeated rhythms to parallel lines.
    - Choose the hook phrase and the rhyme positions. The hook or title goes on the most prominent phrase: the highest held note, or the phrase that returns.
    - Fix the situation before any word: the rasa, the trigger (a place, an hour, an object), the sign (what the body does) ([imagery-and-cliches.md](imagery-and-cliches.md#picking-the-songs-situation)).
-   - The props in this skill's own examples, and the temperature (पारा · paa-raa · mercury) that its readers keep reaching for, are taken: umbrella, tea, phone, charger, metro or local train, ration shop, पारा. Never make one the song's title or central image. "It's on the under-used list" is not a reason ([Taken images](imagery-and-cliches.md#taken-images)).
+   - Any prop in this skill's own example lines or under-used lists is taken: umbrella, tea, phone, charger, metro or local train, ration shop, power cut, tiffin and the rest. Never make one the song's title or central image. "It's on the under-used list" is not a reason ([Taken images](imagery-and-cliches.md#taken-images)).
    - For pop-rap: the mukhda for the hook and an outro taken from the mukhda. Write the 16-bar rap verse only when the user's message asks for a verse, a rap or a whole song. A pop-rap render in the folder tells you the form and where the hook sits; it is not a request for a verse. When you don't write one, one line on the sheet may offer it.
 4. **Draft line by line.**
    - Write each line with its syllables split (ते-री गलि-यों → ते-री ग-लि-यों).
