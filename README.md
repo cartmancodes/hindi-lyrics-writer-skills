@@ -22,7 +22,7 @@ The skill has four uses:
 | **Concept, no melody** | An idea, a mood or a situation | A mukhda and two antaras in a steady meter, with the matra count of every line |
 | **Review** | A Hindi or Hinglish lyric, and its melody if there is one | Every problem named by type, with the line, the reason and a replacement line that still fits |
 
-It asks for the brief once: the singer's gender, the theme and mood, the register, and whether the singer says तू, तुम or आप. If you say "just write", it uses stated defaults and lists them at the top.
+It asks for the brief once: the singer's gender, the theme and mood, the register, and which "you" the singer uses: तू (too, intimate), तुम (tum, familiar) or आप (aap, formal). If you say "just write", it uses stated defaults and lists them at the top.
 
 Every lyric comes back as a lyric sheet: a Devanagari line (which AI singers handle best), a consistent romanization for singers, and an English gloss. This excerpt is from the worked example in [examples.md](skills/hindi-lyrics-writer/examples.md), fitted to an 8-bar music-decoder hook:
 
@@ -76,14 +76,28 @@ claude plugin marketplace remove hindi-lyrics-writer-skills
 
 ### Manual copy
 
-Copy the skill folder into your personal skills folder:
+Copy the skill folder into your personal skills folder. The `mkdir -p` matters: if `~/.claude/skills` doesn't exist yet, `cp -r` would put the skill's files straight into it instead of into a `hindi-lyrics-writer` folder.
 
 ```bash
 git clone https://github.com/cartmancodes/hindi-lyrics-writer-skills.git
+mkdir -p ~/.claude/skills
 cp -r hindi-lyrics-writer-skills/skills/hindi-lyrics-writer ~/.claude/skills/
 ```
 
-To use it in one project only, copy it into that project's `.claude/skills/` instead.
+To use it in one project only, copy it into that project's `.claude/skills/` instead, from the project's root folder:
+
+```bash
+mkdir -p .claude/skills
+cp -r path/to/hindi-lyrics-writer-skills/skills/hindi-lyrics-writer .claude/skills/
+```
+
+On Windows, in PowerShell:
+
+```powershell
+git clone https://github.com/cartmancodes/hindi-lyrics-writer-skills.git
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
+Copy-Item -Recurse hindi-lyrics-writer-skills\skills\hindi-lyrics-writer "$HOME\.claude\skills\"
+```
 
 ### Claude.ai
 
@@ -95,15 +109,22 @@ cd hindi-lyrics-writer-skills/skills
 zip -r hindi-lyrics-writer.zip hindi-lyrics-writer -x '*/__pycache__/*'
 ```
 
+On Windows, in PowerShell, run this from inside `skills/` so the `hindi-lyrics-writer` folder sits at the top of the zip:
+
+```powershell
+cd hindi-lyrics-writer-skills\skills
+Compress-Archive -Path hindi-lyrics-writer -DestinationPath hindi-lyrics-writer.zip
+```
+
 The skill runs its scripts, so code execution must be turned on.
 
 ## Quick start
 
 Ask in plain words. The skill starts when the request is about Hindi or Hinglish lyrics.
 
-**A music-decoder take.** [music-decoder](https://github.com/cartmancodes/music-decoder) writes each take to a folder holding `composition.mid`. Point Claude at the folder:
+**A music-decoder take.** [music-decoder](https://github.com/cartmancodes/music-decoder) writes each take to `takes/<hook>/<timestamp>/`, a folder holding `composition.mid`. Point Claude at the take folder, or at `takes/<hook>/` when that holds only one take:
 
-> Write Hindi lyrics for the take in `takes/0937/`. Male singer, addressing his sister as तू, the night before her wedding. Everyday Hindustani, no English.
+> Write Hindi lyrics for the take in `takes/0937/`. Male singer, addressing his sister as तू (too, intimate), the night before her wedding. Everyday Hindustani, no English.
 
 For a pop-rap render, name the render JSON too, and say whether you want the 16-bar rap verse:
 
@@ -111,7 +132,7 @@ For a pop-rap render, name the render JSON too, and say whether you want the 16-
 
 **Any MIDI file.** If the file has several tracks, the script picks the melody track and says why. If it picks the wrong one, tell Claude which track to use.
 
-> Fit Hindi lyrics to `melody.mid`. Female singer, तुम, a song about the first day in a new city.
+> Fit Hindi lyrics to `melody.mid`. Female singer, तुम (tum, familiar), a song about the first day in a new city.
 
 **No melody.**
 
@@ -124,17 +145,21 @@ For a pop-rap render, name the render JSON too, and say whether you want the 16-
 You can also run the scripts yourself:
 
 ```bash
-python3 skills/hindi-lyrics-writer/scripts/melody_map.py takes/0937/
-python3 skills/hindi-lyrics-writer/scripts/melody_map.py takes/0937/ --json > map.json
-python3 skills/hindi-lyrics-writer/scripts/fit_check.py map.json lyric.txt
+python3 <skill-dir>/scripts/melody_map.py <take-folder>
+python3 <skill-dir>/scripts/melody_map.py <take-folder> --json > map.json
+python3 <skill-dir>/scripts/fit_check.py map.json lyric.txt
 ```
+
+- `<skill-dir>` is the skill folder: `skills/hindi-lyrics-writer` in this repo, or wherever you copied it.
+- `<take-folder>` is a music-decoder take folder, its `takes/<hook>/` parent when that holds one take, or any `.mid` file.
+- On Windows, `python3` may be `py -3` or `python`.
 
 ## How it works
 
 **Two scripts** do the counting, so nothing about the melody is guessed.
 
-- `melody_map.py` reads a take folder, its parent folder or a `.mid` file. It prints the key, tempo and bars, then each phrase with its syllable count and a rhythm letter (phrases that share a letter share a rhythm), and for every note its beat, length, strength and pitch. With `--production RENDER.json` it adds the pop-rap form and a rap syllable budget per bar. `--track` picks the melody track by name or index.
-- `fit_check.py` checks a lyric file against the map. It exits 0 when every line has the right number of syllables, 1 when a count is wrong, and 2 on an input error. It also lists, for reading by ear, which held notes hold well, how same-rhythm lines match, which syllables land on strong beats, and the line endings to judge the rhyme by.
+- `melody_map.py` reads a take folder, its parent folder (when that holds one take) or a `.mid` file. It prints the key, tempo and bars, then each phrase with its syllable count and a rhythm letter (phrases that share a letter share a rhythm), and for every note its beat, length, strength and pitch. With `--production RENDER.json` it adds the pop-rap form and a rap syllable budget per bar. `--track` picks the melody track by name or index.
+- `fit_check.py` checks a lyric file against the map. It exits 0 when every line has the right number of syllables, 1 when a count is wrong or the number of lyric lines differs from the number of phrases, and 2 on an input error. It also lists, for reading by ear, which held notes hold well, how same-rhythm lines match, which syllables land on strong beats, and the line endings to judge the rhyme by.
 
 The lyric file has one line per phrase, split into spoken syllables:
 
@@ -145,7 +170,7 @@ P2: बँध ग-या सा-मान
 # comments and blank lines are skipped
 ```
 
-`-` splits a word, spaces separate words, and `_` carries the previous syllable onto one more note. Syllables are split as spoken, after schwa deletion: सम-झा, not स-म-झा.
+`-` splits a word, spaces separate words, and `_` carries the previous syllable onto one more note. Syllables are split as spoken, after schwa deletion: सम-झा (sam-jhaa, "understood"), not स-म-झा.
 
 **The craft files** hold the songwriting rules, with their sources:
 
