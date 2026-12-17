@@ -109,12 +109,14 @@ cd hindi-lyrics-writer-skills/skills
 zip -r hindi-lyrics-writer.zip hindi-lyrics-writer -x '*/__pycache__/*'
 ```
 
-On Windows, in PowerShell, run this from inside `skills/` so the `hindi-lyrics-writer` folder sits at the top of the zip:
+On Windows 10 or later, use the `tar` that ships with Windows, from inside `skills/` so the `hindi-lyrics-writer` folder sits at the top of the zip:
 
 ```powershell
 cd hindi-lyrics-writer-skills\skills
-Compress-Archive -Path hindi-lyrics-writer -DestinationPath hindi-lyrics-writer.zip
+tar -a -c -f hindi-lyrics-writer.zip --exclude=__pycache__ hindi-lyrics-writer
 ```
+
+Or, in File Explorer, open `skills`, right-click the `hindi-lyrics-writer` folder and choose **Send to > Compressed (zipped) folder**; delete any `__pycache__` folder inside it first. Avoid `Compress-Archive` in Windows PowerShell 5.1: it writes backslashes into the zip's paths, which other systems may not read as folders.
 
 The skill runs its scripts, so code execution must be turned on.
 
@@ -146,20 +148,20 @@ You can also run the scripts yourself:
 
 ```bash
 python3 <skill-dir>/scripts/melody_map.py <take-folder>
-python3 <skill-dir>/scripts/melody_map.py <take-folder> --json > map.json
-python3 <skill-dir>/scripts/fit_check.py map.json lyric.txt
+python3 <skill-dir>/scripts/fit_check.py <take-folder> lyric.txt
 ```
 
 - `<skill-dir>` is the skill folder: `skills/hindi-lyrics-writer` in this repo, or wherever you copied it.
-- `<take-folder>` is a music-decoder take folder, its `takes/<hook>/` parent when that holds one take, or any `.mid` file.
+- `<take-folder>` is a music-decoder take folder, its `takes/<hook>/` parent when that holds one take, or any `.mid` file. `fit_check.py` builds the map from it itself.
+- To keep the map as a file, run `melody_map.py <take-folder> --json > map.json` and pass `map.json` to `fit_check.py` in place of the folder. In Windows PowerShell 5.1, `>` writes UTF-16; `fit_check.py` reads that too, and also lyric files saved as UTF-8 or as Notepad's "Unicode".
 - On Windows, `python3` may be `py -3` or `python`.
 
 ## How it works
 
 **Two scripts** do the counting, so nothing about the melody is guessed.
 
-- `melody_map.py` reads a take folder, its parent folder (when that holds one take) or a `.mid` file. It prints the key, tempo and bars, then each phrase with its syllable count and a rhythm letter (phrases that share a letter share a rhythm), and for every note its beat, length, strength and pitch. With `--production RENDER.json` it adds the pop-rap form and a rap syllable budget per bar. `--track` picks the melody track by name or index.
-- `fit_check.py` checks a lyric file against the map. It exits 0 when every line has the right number of syllables, 1 when a count is wrong or the number of lyric lines differs from the number of phrases, and 2 on an input error. It also lists, for reading by ear, which held notes hold well, how same-rhythm lines match, which syllables land on strong beats, and the line endings to judge the rhyme by.
+- `melody_map.py` reads a take folder, its parent folder (when that holds one take) or a `.mid` file. It prints the key, tempo and bars, then each phrase with its syllable count and a rhythm letter (phrases that share a letter share a rhythm), and for every note its beat, length, strength and pitch. With `--production RENDER.json` it adds the pop-rap form (the intro is 8 bars on music-decoder's trap beat and 4 on its boom-bap beat) and a rap syllable budget per bar. `--track` picks the melody track by name or index. If a phrase runs longer than 4 bars, because the tune has no rests between its lines, it warns and suggests `--phrase-bars 2`, which cuts phrases every two bars.
+- `fit_check.py` checks a lyric file against the map. It exits 0 when every phrase has one line and every line has the right number of syllables. It exits 1 when the lyric does not fit: a count is wrong, the number of lyric lines differs from the number of phrases, a `P` label names no phrase, some lines are labelled and some not, or, with labels, a phrase has no line or a label is used twice. It exits 2 on an input error, such as a bad path or a file that is not UTF-8 or UTF-16 text. It also lists, for reading by ear, which held notes hold well, how same-rhythm lines match, which syllables land on strong beats, and the line endings to judge the rhyme by.
 
 The lyric file has one line per phrase, split into spoken syllables:
 
