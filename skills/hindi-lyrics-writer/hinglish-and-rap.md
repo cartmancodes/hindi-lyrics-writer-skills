@@ -77,7 +77,7 @@ For the last point, use the hold rule in [craft-reference.md](craft-reference.md
 (example) A hook that comes out of the verse below:
 - आधी रोटी · aa-dhee ro-tee · "half a roti"
 
-Two words, both content words, ending on an open long vowel. In the hook-0674 tune, a phrase that ends on a held note can carry it.
+Two words, both content words, ending on an open long vowel. On hook 0937's B phrases (○ ○ ● ● ━━━━, five notes ending on a hold) it fits as `आ-धी रो-टी_`, with `_` carrying टी onto the held note; `fit_check.py` lists that hold as "P2 note 5  टी (held over with _)" under "holds well".
 
 **Hooks from folk songs need credit.** Badshah's "Genda Phool" (2020) took its hook from a Bengali folk song that Ratan Kahar claimed to have written. Badshah first called it traditional, then paid Kahar Rs 5 lakh after the dispute ([Badshah – Wikipedia](https://en.wikipedia.org/wiki/Badshah_(rapper))). Name the source of any folk refrain or slogan in the brief.
 
@@ -87,7 +87,7 @@ Two words, both content words, ending on an open long vowel. In the hook-0674 tu
 
 ## Rap verse craft
 
-**Know the grid.** Given the pop-rap render file, `python3 scripts/melody_map.py TAKE_DIR --production RENDER.json` adds a Form block to the map. This one is from a sample hook (hook-0674, the tune this skill is tested on) at 102 bpm:
+**Know the grid.** Given the pop-rap render file, `python3 scripts/melody_map.py TAKE_DIR --production RENDER.json` adds a Form block to the map. This one is from hook 0937, a composer hook at 102 bpm with an 8-bar melody:
 
 ```
 Form (pop-rap; the melody plays 2 times per hook section):
@@ -98,7 +98,7 @@ Form (pop-rap; the melody plays 2 times per hook section):
   Outro     4 bars   mukhda first half
 ```
 
-The three densities are the script's arithmetic for 4/4: 8 syllables a bar is straight eighth notes, 12 is triplet eighths, 16 is sixteenth notes. They are budgets, not research findings. No Indian source in this skill's research confirms a 16-bar verse convention for Hindi rap; the 16 bars come from the script's form. The verse has no melody, so `fit_check.py` cannot check it. Count it yourself.
+The three densities are the script's arithmetic for 4/4: 8 syllables a bar is straight eighth notes, 12 is triplet eighths, 16 is sixteenth notes. They are budgets, not research findings. Given the render JSON alone, `melody_map.py` exits 2; work the form out from its `duration_s` as in [SKILL.md](SKILL.md#a-render-without-its-take). No Indian source in this skill's research confirms a 16-bar verse convention for Hindi rap; the 16 bars come from the script's form. The verse has no melody, so `fit_check.py` cannot check it. Count it yourself.
 
 **Write the verse in bars.** One line per bar. Count spoken syllables after schwa deletion ([pronunciation.md](pronunciation.md#schwa-deletion)), aim for the chosen density, and keep it within a syllable or two each way. Put heavy syllables (long vowels, closed syllables: kaam, raat, dil) where the beat should hit, and use light ones (ki, ke, se, ko) as pickups; Hindi stress follows syllable weight ([Roy, arXiv 1705.03247](https://arxiv.org/pdf/1705.03247)). Speed is a cadence problem, not a word count. KR$NA: "Indian rappers just rap really fast on drill beats. But drill has a certain cadence" ([Rolling Stone India, 2025](https://rollingstoneindia.com/cover-story-krnas-rap-legacy-is-calculated-not-chanced)).
 

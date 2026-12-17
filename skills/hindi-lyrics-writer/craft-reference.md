@@ -29,12 +29,12 @@ Contents:
 Each antara develops the mukhda's idea rather than starting a new topic.
 
 (example) A mukhda and the connector that brings it back:
-- रात की आख़िरी लोकल / डिब्बे सब ख़ाली
-- raat kee aa-khi-ree lo-kal / dib-be sab khaa-lee
-- "The night's last local train / its carriages all empty"
-- antara's last line: फिर भी आँखें सवाली · phir bhee aan-khen sa-vaa-lee · "and still my eyes keep asking"
+- ताक पे रेडियो / जमी हुई धूल
+- taak pe re-di-yo / ja-mee hu-ee dhool
+- "The radio in the wall niche / the dust settled on it"
+- antara's last line: कौन-सा गाना था, गए हम भूल · kaun-saa gaa-naa thaa, ga-e ham bhool · "which song was it? we've forgotten"
 
-सवाली rhymes with ख़ाली on the root (-aalee), so the ear expects the mukhda to return.
+भूल rhymes with धूल on the root (-ool), so the ear expects the mukhda to return.
 
 **The modern hook-first habit.** Since the late 2010s, Reels and streaming have pushed songs to hit fast. Shivansh Jindal, head of artist management at Merchant Records: listeners "can't wait for the antara (verse), mukhda (opening), or chorus to come"; a lyricist: "Now, we're down to a minute"; a sound designer: "If the hook works, then who cares about the song?" ([VICE, 2022](https://vice.com/en/article/instagram-changing-bollywood-music-for-viral-trending-reels)). For a current pop single, put the hook (the title phrase) in the first lines, make it survive as a 10 to 30 second clip, and allow one antara instead of three. Those numbers are an inference from the VICE quotes, not a measured norm. For hooks in Hinglish and rap songs see [hinglish-and-rap.md](hinglish-and-rap.md#hooks).
 
@@ -61,20 +61,35 @@ Writing to a finished tune has been the normal way to write a Hindi film song si
 
 ### A worked check
 
-(example) The output quoted here is from a sample hook, `hook-0674`, the tune this skill is tested on (102 bpm, phrases of 7, 5, 7 and 7 notes; each phrase ends on a held note). On your own tune the commands are `python3 scripts/melody_map.py TAKE_DIR` and `python3 scripts/fit_check.py TAKE_DIR LYRICS.txt`. First draft:
+(example) The output quoted here is from hook 0937, a composer hook used for this skill's examples (C# minor, 102 bpm, four phrases of 5 notes with rhythms A B A B; each phrase ends on a note held 3.75 beats, and the peak is P2's held A4). On your own tune the commands are `python3 scripts/melody_map.py TAKE_DIR` and `python3 scripts/fit_check.py TAKE_DIR LYRICS.txt`. First draft:
 
 ```
-रात की आ-ख़ि-री लो-कल
-डिब-बा ख़ा-ली है
-खिड़-की पे सिर टि-का-ए
-तू सो ग-ई थी शा-यद
+ताक पे रे-डि-यो
+बर-सों से बंद है
+बज उ-ठे शा-यद
+सु-बह का उ-सूल
 ```
 
-`fit_check.py` exits 0: every count fits. Its held-note notes say P1's कल, P2's है and P3's ए "hold well" and list P4's यद (of शायद) under "sing it to check". Two fixes, one for each kind of check:
-- P2 holds है. It sounds fine but means nothing; rewrite so a content word gets the hold: डिब-बे सब ख़ा-ली (dib-be sab khaa-lee, "the carriages all empty").
-- P4 ends on a stop on a held note. Reorder so an open vowel takes it: शा-यद तू थक के सो-ई (shaa-yad too thak ke so-ee, "perhaps you fell asleep, worn out" to a woman). The weak pickup notes now carry शायद, and the hold goes to the verb.
+`fit_check.py` exits 0: every count fits. Two sections of its notes:
 
-Glosses: "The night's last local / the carriages all empty / head resting on the window / perhaps you fell asleep, worn out." Adding one word, रात की आख़िरी लोकल ट्रेन, gives exit 1 and "P1 (line 1): 8 syllables for 7 notes".
+```
+Held notes
+  holds well:
+    P1 note 5  यो
+    P2 note 5  है
+    P4 note 5  सूल
+  sing it to check:
+    P3 note 5  यद
+
+Same-rhythm lines (openings/endings)
+  P2/P4 [B]: openings differ: P2 बर heavy, P4 सु light
+```
+
+Two fixes, one for each kind of held-note check:
+- P2 holds है, on the hook's peak. It sounds fine but means nothing; rewrite so a content word gets the hold: ज-मी हु-ई धूल (ja-mee hu-ee dhool, "the dust settled on it"). Its light opening ज now matches P4's सु, so the B lines also agree at both ends.
+- P3 ends on a stop on a held note. Reorder so a long vowel takes it: शा-यद बज उ-ठे (shaa-yad baj u-the, "perhaps it will start playing"). शायद moves to the two medium notes at the start, and the hold goes to the verb.
+
+The rerun lists all four holds under "holds well" and reports that "lines that share a letter match at their openings and endings". Glosses: "The radio in the wall niche / the dust settled on it / perhaps it will start playing / every morning's rule." धूल/उसूल rhyme on the root (-ool). Adding one word, ताक पे वो रेडियो, gives exit 1 and "P1 (line 1): 6 syllables for 5 notes".
 
 ### Absorbing mismatches
 
