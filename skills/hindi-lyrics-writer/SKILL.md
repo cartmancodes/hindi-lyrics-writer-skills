@@ -66,7 +66,7 @@ Write the lyric file in Devanagari and trust that reading. A Roman file can weig
 
 1. **Find the input.**
    - A take folder or MIDI file: run `melody_map.py`.
-   - A pop-rap render JSON: `melody_map.py` cannot read the JSON itself (it exits 2). Find the take's `composition.mid`: with music-decoder it sits in the render's folder or under `takes/<hook>/`. Run `melody_map.py TAKE --production RENDER.json` and note the form. No take: see [A render without its take](#a-render-without-its-take).
+   - A pop-rap render JSON: `melody_map.py` cannot read the JSON itself (it exits 2). Find the take's `composition.mid`: with music-decoder it sits under `takes/<hook>/`. Run `melody_map.py TAKE --production RENDER.json` and note the form. No take: see [A render without its take](#a-render-without-its-take).
    - Lyrics to review: read them, and map their melody if there is one.
    - Only a concept: no map.
 2. **Get the brief, asked once, in one message.**
@@ -102,8 +102,8 @@ Write the lyric file in Devanagari and trust that reading. A Roman file can weig
 ### A render without its take
 
 The render JSON holds `metadata.sections`, `tempo_bpm` and `duration_s`, but no bar counts and no melody. Work the form out yourself:
-- Bars in the song = `duration_s × tempo_bpm / 240` (4/4). The render runs a little over, about a bar of tail.
-- music-decoder's pop-rap form is Intro 8, Hook P, Verse P, Hook P, Outro 4, where P is the whole number of melody passes closest to 16 bars: 16 for a 4- or 8-bar melody, 12 for a 12-bar one. So P ≈ (bars − 12) / 3, rounded to the nearest whole number. For example, 144.3 s at 102 bpm is 61.3 bars, so P = 16.
+- Bars in the song = `(duration_s − 3) × tempo_bpm / 240` (4/4). The render ends with about 3 s of tail; subtract it before counting, or a fast song rounds to the wrong P.
+- music-decoder's pop-rap form is Intro 8, Hook P, Verse P, Hook P, Outro 4, where P is the whole number of melody passes closest to 16 bars: 16 for a 4- or 8-bar melody, 12 for a 12-bar one. So P ≈ (bars − 12) / 3, rounded to the nearest whole number. For example, 144.3 s at 102 bpm is (144.3 − 3) × 102 / 240 = 60.05 bars, so P = 16.
 - The verse budget is P bars at 8 (relaxed), 12 (typical) or 16 (dense) syllables a bar.
 - With no melody, the hook is written in a steady meter, as in concept mode, and can't be fitted until the take turns up.
 
