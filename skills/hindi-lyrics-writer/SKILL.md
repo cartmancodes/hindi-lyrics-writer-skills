@@ -80,9 +80,10 @@ Write the lyric file in Devanagari and trust that reading. A Roman file can weig
    - **Ask or proceed.** Ask only for what the request leaves open. If no answer can come (no reply is possible, or the person asked for a draft now), don't stop at questions: proceed with the defaults, write the song, and list the assumptions at the top.
 3. **Plan the song.**
    - Map phrases to lines, and repeated rhythms to parallel lines.
-   - Choose the hook phrase and the rhyme positions. The hook or title goes on the most prominent phrase: the highest held note, or the phrase that returns.
+   - Choose the hook phrase and the rhyme positions. With a melody, the hook or title goes on the most prominent phrase: the highest held note, or the phrase that returns.
+   - With no melody, the title's own words appear in the text of the mukhda's first line. A sentence that starts in line 1 and reaches the title in line 2 does not count.
    - Fix the situation before any word: the rasa, the trigger (a place, an hour, an object), the sign (what the body does) ([imagery-and-cliches.md](imagery-and-cliches.md#picking-the-songs-situation)).
-   - Any prop in this skill's own example lines or under-used lists is taken: umbrella, tea, phone, charger, metro or local train, ration shop, power cut, tiffin and the rest. Never make one the song's title or central image. "It's on the under-used list" is not a reason ([Taken images](imagery-and-cliches.md#taken-images)).
+   - Any prop in this skill's own example lines or under-used lists is taken: umbrella, tea, phone, charger, metro or local train, ration shop, power cut, tiffin and the rest. Never make one the song's title or central image. A word the user's message names is never taken (rain for a monsoon song); the ban covers the props you choose. "It's on the under-used list" is not a reason ([Taken images](imagery-and-cliches.md#taken-images)).
    - For pop-rap: the mukhda for the hook and an outro taken from the mukhda. Write the 16-bar rap verse only when the user's message asks for a verse, a rap or a whole song. A pop-rap render in the folder tells you the form and where the hook sits; it is not a request for a verse. When you don't write one, one line on the sheet may offer it.
 4. **Draft line by line.**
    - Write each line with its syllables split (ते-री गलि-यों → ते-री ग-लि-यों).
@@ -111,7 +112,7 @@ The render JSON holds `metadata.sections`, `tempo_bpm` and `duration_s`, but no 
 
 Say on the sheet which path you used: "form from melody_map --production" or "form computed from the render's duration".
 
-**Concept mode.** Write in a regular meter, show the matra count of each line, and give antara 2 the same line count, syllable counts and rhyme scheme as antara 1, since they share a tune ([craft-reference.md](craft-reference.md#meter-for-concept-only-songs)).
+**Concept mode.** Put the title's own words in the text of the mukhda's first line (step 3). Write in a regular meter, show the matra count of each line, and give antara 2 the same line count, syllable counts and rhyme scheme as antara 1, since they share a tune ([craft-reference.md](craft-reference.md#meter-for-concept-only-songs)).
 
 ## The lyric sheet
 
@@ -166,14 +167,14 @@ For AI singers: give the Devanagari lines; <any per-word respellings>
 Run this in step 5, on every line, after `fit_check.py` exits 0. Write down what fails; don't just tick.
 
 1. **Fit, quoted.** Paste the `fit_check.py` result. Any "sing it to check" hold: sing it, then keep it or change it, and say which.
-2. **Peak and holds.** List the word on the highest held note and on every hold. Is each a content word? Is the hook or title on the most prominent phrase?
+2. **Peak and holds.** List the word on the highest held note and on every hold. Is each a content word? With a melody: is the hook or title on the most prominent phrase? With no melody: are the title's own words in the text of mukhda line 1?
 3. **Gender.** Every first-person verb and self-description matches the singer (or the line is neutral and flagged). Every noun's adjective, possessive and participle agrees with it; after ने, the verb follows the object.
 4. **Address.** One of तू/तुम/आप per section; every imperative and possessive checked against it. A group takes तुम forms.
 5. **Other grammar.** Future is not subjunctive; न after an imperative urges, so forbid with मत; no copula tense clash (कल … है).
 6. **Register.** One dominant register; any word that jumps register has a reason. No textbook शुद्ध Hindi in a pop song. Nothing reads as translated English.
 7. **Idioms.** Each one word-perfect, the verb agreeing, no blend, no calque, and the meaning right in Hindi (not the English sense).
 8. **Clichés.** Check every content word against the saturated list, the stock phrases and the rhyme chains in [imagery-and-cliches.md](imagery-and-cliches.md#clichés). One familiar word in the hook is allowed; a cliché pair at the rhyme is not.
-9. **Rhyme.** For each rhyme pair, strip the repeated tail (the radif), then strip any grammatical ending. If nothing left rhymes, it is not a rhyme. At the rhyme positions you planned for the mukhda or verse, rewrite until it rhymes; only a line off those positions may stay unrhymed, and then say plainly that it doesn't rhyme. The type the mukhda sets (exact, close, open) holds for every antara.
+9. **Rhyme.** For each rhyme pair, strip the repeated tail (the radif), then any grammatical ending, then any derivational ending (गर्मी/सर्दी · gar-mee/sar-dee · heat/cold: strip -ी and garm/sard is left). If nothing left rhymes, it is not a rhyme. At the rhyme positions you planned for the mukhda or verse, rewrite until it rhymes, or take the pair off the sheet's Rhyme line and say plainly that those lines are unrhymed. "Near rhyme, flagged" is not a third choice there. "The contrast is the point" and "it's a familiar pair" do not make it a rhyme, and telling the user which pair to change is not a rewrite. Only a line off those positions may stay unrhymed, said plainly. Every antara rhymes at the same positions, by the same test.
 10. **Imagery.** Run the freshness tests: named emotion, camera, guessable rhyme, swap, stock image, voice.
 11. **Echo and shape.** Does the verse or antara develop the hook's idea, and does the antara's last line lead back to the mukhda? Does the mukhda have the shape in step 4: a full sentence with a finite verb, at most two verbless lines, clear heard alone?
 12. **Hinglish** (if any). Each English word sits in a natural slot; no filler *baby*/*love*; no English cluster on a stressed note.

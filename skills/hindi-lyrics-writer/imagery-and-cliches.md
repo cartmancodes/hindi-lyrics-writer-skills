@@ -75,7 +75,7 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 
 ### Taken images
 
-Any prop in a line this skill marks "(example)" (every Hindi line in [examples.md](examples.md) is one), or in an under-used row or list above, is taken. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image. Among them:
+Any prop in a line this skill marks "(example)" (every Hindi line in [examples.md](examples.md) is one), or in an under-used row or list above, is taken. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image. A word the user's message names is never taken: rain in a monsoon song, the city they moved to. The ban covers the props you choose. Among them:
 - छाता, छतरी · chhaa-taa, chhat-ree · umbrella
 - चाय · chaay · tea, the tea stall
 - फ़ोन · fon · phone, a phone screen lighting up
@@ -136,7 +136,9 @@ A cliché fails when it does the work the situation should be doing. One familia
 8. पानी – कहानी – जवानी – निशानी – पुरानी – दीवानी · paa-nee, ka-haa-nee, ja-vaa-nee, ni-shaa-nee, pu-raa-nee, dee-vaa-nee · water, story, youth, keepsake, old, crazy (f.)
 9. शाम – नाम – जाम – काम – पैग़ाम – सलाम · shaam, naam, jaam, kaam, pai-ghaam, sa-laam · evening, name, a glass of wine, work, message, greeting
 10. सहारा – किनारा – दोबारा – नज़ारा – आवारा · sa-haa-raa, ki-naa-raa, do-baa-raa, na-zaa-raa, aa-vaa-raa · support, shore, again, view, drifter
-11. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan · stories, safes ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
+11. तेरा – मेरा – सवेरा – अँधेरा – बसेरा – डेरा – घेरा · te-raa, me-raa, sa-ve-raa, an-dhe-raa, ba-se-raa, de-raa, ghe-raa · yours, mine, dawn, darkness, a nest, a camp, a ring
+12. जान – पहचान – अनजान – अरमान – आसमान – मेहमान – तूफ़ान · jaan, pah-chaan, an-jaan, ar-maan, aas-maan, meh-maan, too-faan · life (and "darling"), recognition, stranger, longings, sky, guest, storm
+13. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan · stories, safes ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
 
 **Diagnose, then replace.** Work out what job the cliché is doing, then use the matching move. All replacement lines are (example).
 

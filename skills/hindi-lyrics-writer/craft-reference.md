@@ -20,7 +20,7 @@ Contents:
 **The title usually sits in the mukhda's first line.** Classic examples where the title is the opening phrase: "Main Zindagi Ka Saath Nibhata Chala Gaya" (*Hum Dono*, 1961, Sahir Ludhianvi), "Aap Ki Nazron Ne Samjha" (*Anpadh*, 1962, Raja Mehdi Ali Khan), "Mera Kuchh Saamaan" (*Ijaazat*, 1987, Gulzar) ([Film Companion](https://www.filmcompanion.in/article/13-hum-dono-top-100-bollywood-albums); [madanmohan.in](https://madanmohan.in/html/Milestone-Films-Anpadh.html); [Wikipedia](https://en.wikipedia.org/wiki/Mera_Kuchh_Saamaan)). Departures exist (songs that open on the antara, songs with two refrains, free verse), and Songs of Yore lists them, but the title-first mukhda is the default.
 
 **Default layout** (the order is sourced; the line counts are an inference, since no source gives a norm):
-- MUKHDA: 2 to 4 lines, title in line 1, often repeated.
+- MUKHDA: 2 to 4 lines, title in line 1, often repeated. With no melody, the title's own words are in line 1's text, not reached in line 2; with a melody, the title goes on the most prominent phrase ([SKILL.md](SKILL.md#workflow), step 3).
 - ANTARA 1: 4 to 6 lines on a new tune; the last line is the connector that rhymes with the mukhda.
 - MUKHDA again.
 - ANTARA 2: **the same tune as antara 1**, so the same number of lines, the same syllables per line and the same rhyme scheme as antara 1. This follows from the antaras sharing one tune.
@@ -167,7 +167,7 @@ In Urdu scansion, a consonant left after a long vowel stands as its own short (r
 **Root rhyme beats suffix rhyme.** From strong to weak (this ranking is an inference from the qafiya rules, not a sourced scale):
 1. Two content words that rhyme on the root: नमक/चमक, आग/जाग.
 2. A rhyme that runs through the stem, as in उबलती/फिसलती (-altee).
-3. Near rhyme used consistently (Rekhta's "close" and "open" types below).
+3. Near rhyme (Rekhta's "close" and "open" types below). Ghazal practice accepts it; in a song it never fills a planned rhyme position. There, strip the radif, the grammatical ending and any derivational ending (the -ी of गर्मी · gar-mee · heat), and what is left must rhyme.
 4. Only a grammatical ending matches: (example) टहलता है / सोता है (ta-hal-taa hai / so-taa hai, "strolls / sleeps"). Strip the radif है and the ending -ता, and nothing is left that rhymes.
 
 Three things are **not rhymes**, and a draft that claims them as rhymes is wrong:
@@ -183,7 +183,7 @@ Three things are **not rhymes**, and a draft that claims them as rhymes is wrong
 | Close | -oge | ख़रीदोगे, चाहोगे, भिगोगे | kha-ree-do-ge, chaa-ho-ge, bhi-go-ge |
 | Open | -ee | सादगी, हँसी, बेख़ुदी | saad-gee, ha~-see, be-khu-dee |
 
-Rekhta's rule: "The same type of qaafiyaa (exact or close or open) that is used in the matla should follow in the rest of the misras." For a song, that means whatever type the mukhda sets, every antara keeps. Vowel length is part of the rhyme: -ि (i) does not rhyme with -ी (ee).
+Rekhta's rule: "The same type of qaafiyaa (exact or close or open) that is used in the matla should follow in the rest of the misras." For a song, that means the rhyme the mukhda sets, every antara keeps. At a planned rhyme position the rhyme is exact on what is left after stripping (above); the close and open types are for lines off those positions, and the sheet does not list them as rhymes. Vowel length is part of the rhyme: -ि (i) does not rhyme with -ी (ee).
 
 **Keep the rhyme for the whole song.** In one practitioner's fine-tuning of language models on ghazals, the refrain was kept in 98% of opening couplets and the rhyme word in 88%: "Qafiya is consistently harder than radif because it's linguistic" ([Uday Kamath](https://udaykamath.substack.com/p/teaching-language-models-urdu-poetry), one practitioner). A songwriter testing AI tools reports lyric models "lose the pattern after two or three couplets" ([Abhishek Chaudhary](https://abhishekchaudhary.com/blog/suno-udio-hindi-songwriters-producer-view), one practitioner). Check the last antara's rhyme as carefully as the mukhda's. `fit_check.py` lists line endings by rhythm letter so you can compare them, but it leaves the judgement to you ("judge the rhyme yourself").
 
