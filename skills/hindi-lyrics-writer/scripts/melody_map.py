@@ -15,6 +15,7 @@ render_text() formats it for reading.
 from __future__ import annotations
 
 import argparse
+import codecs
 import json
 import math
 import os
@@ -32,6 +33,10 @@ SYMBOLS = {"short": "○", "medium": "●", "long": "━━", "held": "━━━
 PITCH_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 POPRAP_SECTIONS = ["Intro", "Hook 1", "Verse", "Hook 2", "Outro"]
+POPRAP_INTROS = {"trap": 8, "boom-bap": 4}  # music-decoder's intro bars per beat
+POPRAP_OUTRO = 4
+RENDER_TAIL_S = 3.0  # a render ends with about this much silence and reverb tail
+LONG_PHRASE_BARS = 4  # a phrase longer than this is likely several sung lines
 RAP_SYLLABLES_PER_BAR = {"relaxed": 8, "typical": 12, "dense": 16}  # eighths, triplet eighths, sixteenths
 
 
@@ -72,9 +77,30 @@ def _resolve_source(source) -> tuple[str, str | None]:
     return os.path.join(folder, "composition.mid"), composition if os.path.isfile(composition) else None
 
 
+# A text file's encoding, sniffed from its BOM. Windows PowerShell 5.1 writes
+# UTF-16 LE with a BOM for ">", and Notepad's "Unicode" is the same. UTF-32's
+# BOMs come first: UTF-32 LE's starts with UTF-16 LE's.
+BOMS = (
+    (codecs.BOM_UTF32_LE, "utf-32"),
+    (codecs.BOM_UTF32_BE, "utf-32"),
+    (codecs.BOM_UTF16_LE, "utf-16"),
+    (codecs.BOM_UTF16_BE, "utf-16"),
+)
+
+
+def read_text(path) -> str:
+    """Read a text file as UTF-8 (BOM or not), or as UTF-16/32 when its BOM says so."""
+    with open(path, "rb") as f:
+        data = f.read()
+    encoding = next((enc for bom, enc in BOMS if data.startswith(bom)), "utf-8-sig")
+    try:
+        return data.decode(encoding)
+    except UnicodeDecodeError:
+        raise MapError(f"{path} is not UTF-8 text; save it as UTF-8 and try again") from None
+
+
 def _read_json(path) -> dict:
-    with open(path, encoding="utf-8-sig") as f:
-        data = json.load(f)
+    data = json.loads(read_text(path))
     if not isinstance(data, dict):
         raise MapError(f"{path} does not hold a JSON object")
     return data
@@ -206,6 +232,20 @@ def _phrases_by_bars(line: list[Note], phrase_bars: int, bar_beats: float) -> li
     return [windows[k] for k in sorted(windows)]
 
 
+def _long_phrase_warnings(phrases: list[dict]) -> list[str]:
+    """Phrases are cut at rests and held notes; a tune with neither comes out as one long phrase."""
+    out = []
+    for p in phrases:
+        span = p["end_bar"] - p["start_bar"] + 1
+        if span > LONG_PHRASE_BARS:
+            out.append(
+                f"{p['id']} spans {span} bars ({_bars_label(p['start_bar'], p['end_bar'])}, "
+                f"{len(p['notes'])} notes); if it holds several sung lines, "
+                "rerun with --phrase-bars 2 (or 4) to cut it into lines"
+            )
+    return out
+
+
 def _pitch_name(pitch: int) -> str:
     return f"{PITCH_NAMES[pitch % 12]}{pitch // 12 - 1}"
 
@@ -245,7 +285,31 @@ def _phrase_dicts(groups: list[list[Note]], time_signature: tuple[int, int]) -> 
 # --- form --------------------------------------------------------------------
 
 
-def _poprap_form(render: dict, bars: int, warnings: list[str]) -> dict | None:
+def _poprap_intro(metadata: dict, hook_bars: int, bar_beats: float, warnings: list[str]) -> tuple[int, str]:
+    """Return (intro bars, how they were found).
+
+    music-decoder's trap beat opens with 8 bars and its boom-bap beat with 4. A
+    render that names its beat as boom-bap settles it; otherwise the intro is
+    the one whose form best fits the render's length (renders made before the
+    beat was recorded hold no beat at all)."""
+    if metadata.get("beat") == "boom-bap":
+        return POPRAP_INTROS["boom-bap"], "the render's beat is boom-bap"
+    duration, tempo = metadata.get("duration_s"), metadata.get("tempo_bpm")
+    if not all(isinstance(x, (int, float)) and x > 0 for x in (duration, tempo)):
+        warnings.append("the render gives no duration_s and tempo_bpm; the form assumes the trap beat's 8-bar intro")
+        return POPRAP_INTROS["trap"], "assumed (no duration in the render)"
+    song_bars = (duration - RENDER_TAIL_S) * tempo / 60 / bar_beats
+    totals = {intro: intro + 3 * hook_bars + POPRAP_OUTRO for intro in POPRAP_INTROS.values()}
+    intro = min(totals, key=lambda i: abs(song_bars - totals[i]))
+    if abs(song_bars - totals[intro]) > 1:
+        warnings.append(
+            f"the render lasts {song_bars:.1f} bars, which fits neither pop-rap form "
+            f"({' or '.join(map(str, totals.values()))} bars); the form below is the closer one"
+        )
+    return intro, f"the form that fits the render's length, {song_bars:.1f} bars after the tail"
+
+
+def _poprap_form(render: dict, bars: int, bar_beats: float, warnings: list[str]) -> dict | None:
     metadata = render.get("metadata") if isinstance(render.get("metadata"), dict) else {}
     style = metadata.get("style")
     if style != "pop-rap":
@@ -253,19 +317,28 @@ def _poprap_form(render: dict, bars: int, warnings: list[str]) -> dict | None:
         return None
     passes = max(1, round(16 / bars))
     p = passes * bars
+    intro, intro_from = _poprap_intro(metadata, p, bar_beats, warnings)
     sections = [
-        {"name": "Intro", "bars": 8, "lyric": "nothing"},
+        {"name": "Intro", "bars": intro, "lyric": "nothing"},
         {"name": "Hook 1", "bars": p, "lyric": "mukhda"},
         {"name": "Verse", "bars": p, "lyric": "rap", "syllables_per_bar": dict(RAP_SYLLABLES_PER_BAR)},
         {"name": "Hook 2", "bars": p, "lyric": "mukhda"},
-        {"name": "Outro", "bars": 4, "lyric": "mukhda first half"},
+        {"name": "Outro", "bars": POPRAP_OUTRO, "lyric": "mukhda first half"},
     ]
     if metadata.get("sections") != POPRAP_SECTIONS:
         warnings.append(
             f"the render's sections {metadata.get('sections')!r} differ from {POPRAP_SECTIONS!r}; "
             "the form assumes the standard pop-rap layout"
         )
-    return {"style": "pop-rap", "passes": passes, "sections": sections}
+    tempo = metadata.get("tempo_bpm")
+    return {
+        "style": "pop-rap",
+        "passes": passes,
+        # The render can run at another tempo than the take; the verse's pace follows the render.
+        "tempo_bpm": tempo if isinstance(tempo, (int, float)) and tempo > 0 else None,
+        "intro_from": intro_from,
+        "sections": sections,
+    }
 
 
 # --- the map -----------------------------------------------------------------
@@ -301,9 +374,13 @@ def build_map(source, production=None, track=None, phrase_bars=None) -> dict:
         bars = math.ceil((last.start + last.length) / bar_beats)
         chords = []
 
+    phrases = _phrase_dicts(groups, (num, den))
+    if phrase_bars is None:
+        warnings.extend(_long_phrase_warnings(phrases))
+
     form = None
     if production is not None:
-        form = _poprap_form(_read_json(production), bars, warnings)
+        form = _poprap_form(_read_json(production), bars, bar_beats, warnings)
 
     return {
         "source": midi_path,
@@ -313,7 +390,7 @@ def build_map(source, production=None, track=None, phrase_bars=None) -> dict:
         "bars": bars,
         "key": composition.get("scale"),
         "chords": chords,
-        "phrases": _phrase_dicts(groups, (num, den)),
+        "phrases": phrases,
         "form": form,
         "warnings": warnings,
     }
@@ -356,12 +433,16 @@ def render_text(m: dict) -> str:
     form = m.get("form")
     if form:
         lines.append("")
-        lines.append(f"Form ({form['style']}; the melody plays {form['passes']} times per hook section):")
+        bpm = form.get("tempo_bpm") or m["tempo_bpm"]
+        at = f" at {bpm:g} bpm" if bpm != m["tempo_bpm"] else ""
+        lines.append(f"Form ({form['style']}{at}; the melody plays {form['passes']} times per hook section):")
+        if form.get("intro_from"):
+            lines.append(f"  (intro length: {form['intro_from']})")
         for s in form["sections"]:
             row = f"  {s['name']:<7} {s['bars']:>3} bars   {s['lyric']}"
             budget = s.get("syllables_per_bar")
             if budget:
-                per_second = {k: v * m["tempo_bpm"] / 60 / (num * 4 / den) for k, v in budget.items()}
+                per_second = {k: v * bpm / 60 / (num * 4 / den) for k, v in budget.items()}
                 row += "; syllables per bar " + ", ".join(
                     f"{k} {v} ({per_second[k]:.1f}/s, {v * s['bars']} in all)" for k, v in budget.items()
                 )

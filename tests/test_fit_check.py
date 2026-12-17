@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import codecs
 import contextlib
 import io
 import json
@@ -129,15 +130,41 @@ class FitCheckTest(unittest.TestCase):
         self.assertEqual(lines[1].line_no, 6)
 
     def test_labels_map_by_label(self):
-        # Two labelled lines for four phrases, out of order: each maps by its label.
-        report = self.check_text(f"P3: {GOOD_LINES[2]}\nP2: {GOOD_LINES[1]}\n")
+        # Every phrase labelled, out of order: each line maps by its label.
+        order = [3, 1, 4, 2]
+        report = self.check_text("".join(f"P{n}: {GOOD_LINES[n - 1]}\n" for n in order))
         self.assertTrue(report["ok"], report["problems"])
-        self.assertEqual([l["phrase"] for l in report["lines"]], ["P3", "P2"])
+        self.assertEqual([l["phrase"] for l in report["lines"]], ["P3", "P1", "P4", "P2"])
 
         # Labelling some lines but not others is a mapping problem.
         report = self.check_text(f"P1: {GOOD_LINES[0]}\n{GOOD_LINES[1]}\n")
         self.assertFalse(report["ok"])
         self.assertTrue(any("label" in p for p in report["problems"]), report["problems"])
+
+    def test_labelled_lyric_missing_phrases_fails(self):
+        # Two labelled lines for four phrases: the lines fit, but P1 and P4 have none.
+        path = self.write("subset.txt", f"P3: {GOOD_LINES[2]}\nP2: {GOOD_LINES[1]}\n")
+        code, out, err = run_main([FIXTURE, path])
+        self.assertEqual(code, 1, out + err)
+        self.assertIn("P1, P4 have no line", out)
+        self.assertIn("P3 [A] ✓ 7/7", out)  # the lines it has are still checked
+
+        report = self.check_text(f"P1: {GOOD_LINES[0]}\nP2: {GOOD_LINES[1]}\nP3: {GOOD_LINES[2]}\n")
+        self.assertFalse(report["ok"])
+        self.assertEqual(report["problems"], ["P4 has no line; give every phrase a labelled line"])
+
+    def test_labelled_lyric_repeated_label_fails(self):
+        text = f"P1: {GOOD_LINES[0]}\nP2: {GOOD_LINES[1]}\nP1: {GOOD_LINES[2]}\nP3: {GOOD_LINES[2]}\nP4: {GOOD_LINES[3]}\n"
+        path = self.write("twice.txt", text)
+        code, out, err = run_main([FIXTURE, path])
+        self.assertEqual(code, 1, out + err)
+        self.assertIn("P1 is labelled on more than one line (lines 1, 3)", out)
+
+        # Two P1 lines and nothing else: repeated and missing are both reported.
+        report = self.check_text(f"P1: {GOOD_LINES[0]}\nP1: {GOOD_LINES[0]}\n")
+        self.assertFalse(report["ok"])
+        self.assertEqual(len(report["problems"]), 2, report["problems"])
+        self.assertIn("P2, P3, P4 have no line", report["problems"][1])
 
     def test_good_lyric_passes(self):
         code, out, err = run_main([FIXTURE, GOOD])
@@ -182,6 +209,37 @@ class FitCheckTest(unittest.TestCase):
         code, out, err = run_main([FIXTURE, p9])
         self.assertEqual(code, 1, out + err)
         self.assertIn("P9", out)
+
+    def test_lyric_and_map_encodings(self):
+        # The same lyric saved as UTF-8 with a BOM, with CRLF line ends, and as
+        # UTF-16 LE with a BOM and CRLF (Notepad's "Unicode", PowerShell 5.1's ">").
+        crlf = GOOD_TEXT.replace("\n", "\r\n")
+        files = {
+            "utf8-bom.txt": codecs.BOM_UTF8 + GOOD_TEXT.encode("utf-8"),
+            "crlf.txt": crlf.encode("utf-8"),
+            "utf16le-bom.txt": codecs.BOM_UTF16_LE + crlf.encode("utf-16-le"),
+        }
+        expected = [l.slots for l in fit_check.parse_lyrics(GOOD_TEXT)]
+        for name, data in files.items():
+            code, out, err = run_main([FIXTURE, self.write(name, data), "--json"])
+            self.assertEqual(code, 0, f"{name}: {out}{err}")
+            self.assertEqual([l["slots"] for l in json.loads(out)["lines"]], expected, name)
+
+        # A map saved by "melody_map.py --json > map.json" in Windows PowerShell 5.1.
+        map_json = json.dumps(self.map, ensure_ascii=False, indent=2).replace("\n", "\r\n")
+        utf16_map = self.write("map.json", codecs.BOM_UTF16_LE + map_json.encode("utf-16-le"))
+        code, out, err = run_main([utf16_map, GOOD])
+        self.assertEqual(code, 0, out + err)
+
+    def test_undecodable_file_exits_2_with_one_line(self):
+        # Neither UTF-8 nor a BOM'd UTF-16: a plain message, not a traceback.
+        latin1 = self.write("latin1.txt", "P1: caf\u00e9 ol\u00e9\n".encode("latin-1"))
+        run = subprocess.run([sys.executable, SCRIPT, FIXTURE, latin1], capture_output=True, cwd=ROOT)
+        self.assertEqual(run.returncode, 2)
+        err = run.stderr.decode("utf-8")
+        self.assertNotIn("Traceback", err)
+        self.assertEqual(len(err.strip().splitlines()), 1, err)
+        self.assertIn("is not UTF-8 text; save it as UTF-8", err)
 
     def test_bad_input_exits_2(self):
         code, out, err = run_main([os.path.join(self.dir, "missing"), GOOD])

@@ -24,6 +24,14 @@ def note_counts(m):
     return [len(p["notes"]) for p in m["phrases"]]
 
 
+def form_rows(m):
+    return [(s["name"], s["bars"]) for s in m["form"]["sections"]]
+
+
+TRAP_FORM = [("Intro", 8), ("Hook 1", 16), ("Verse", 16), ("Hook 2", 16), ("Outro", 4)]
+BOOMBAP_FORM = [("Intro", 4), ("Hook 1", 16), ("Verse", 16), ("Hook 2", 16), ("Outro", 4)]
+
+
 class MelodyMapTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -95,6 +103,80 @@ class MelodyMapTest(unittest.TestCase):
         )
         verse = form["sections"][2]
         self.assertEqual(verse["syllables_per_bar"], {"relaxed": 8, "typical": 12, "dense": 16})
+        self.assertEqual(m["warnings"], [])
+
+    def render(self, name, metadata, encoding="utf-8"):
+        """Write a pop-rap render JSON holding just the metadata the form reads."""
+        meta = {"style": "pop-rap", "sections": ["Intro", "Hook 1", "Verse", "Hook 2", "Outro"]}
+        meta.update(metadata)
+        path = os.path.join(self.dir, name)
+        with open(path, "w", encoding=encoding) as f:
+            json.dump({"metadata": meta}, f)
+        return path
+
+    def test_poprap_form_boombap_render(self):
+        # A boom-bap render as music-decoder writes it (rap-hooks spike, 88 bpm):
+        # its beat is named, and the intro is 4 bars.
+        boombap = self.render("boombap.json", {"beat": "boom-bap", "tempo_bpm": 88.0, "duration_s": 155.84727})
+        m = melody_map.build_map(FIXTURE, production=boombap)
+        self.assertEqual(form_rows(m), BOOMBAP_FORM)
+        self.assertEqual(m["form"]["intro_from"], "the render's beat is boom-bap")
+        self.assertEqual(m["form"]["tempo_bpm"], 88.0)
+        self.assertEqual(m["warnings"], [])
+        # The verse's pace follows the render's tempo, not the take's 102 bpm.
+        self.assertIn("pop-rap at 88 bpm", melody_map.render_text(m))
+        self.assertIn("typical 12 (4.4/s, 192 in all)", melody_map.render_text(m))
+
+    def test_poprap_form_from_duration(self):
+        # Renders made before music-decoder recorded the beat have no "beat" key;
+        # the intro comes from whichever form fits the duration (minus the 3 s tail).
+        old_boombap = self.render("old-boombap.json", {"tempo_bpm": 88.0, "duration_s": 155.84727})
+        m = melody_map.build_map(FIXTURE, production=old_boombap)
+        self.assertEqual(form_rows(m), BOOMBAP_FORM)
+        self.assertIn("56.0 bars", m["form"]["intro_from"])
+        self.assertEqual(m["warnings"], [])
+
+        trap = self.render("trap.json", {"beat": "trap", "tempo_bpm": 102.0, "duration_s": 144.29647})
+        m = melody_map.build_map(FIXTURE, production=trap)
+        self.assertEqual(form_rows(m), TRAP_FORM)
+        self.assertIn("60.1 bars", m["form"]["intro_from"])
+
+        # A length that fits neither form keeps the closer one and says so.
+        odd = self.render("odd.json", {"tempo_bpm": 102.0, "duration_s": 120.0})
+        m = melody_map.build_map(FIXTURE, production=odd)
+        self.assertEqual(m["form"]["sections"][0]["bars"], 4)
+        self.assertTrue(any("fits neither" in w for w in m["warnings"]), m["warnings"])
+
+        # With no duration, the trap intro is assumed, with a warning.
+        bare = self.render("bare.json", {})
+        m = melody_map.build_map(FIXTURE, production=bare)
+        self.assertEqual(form_rows(m), TRAP_FORM)
+        self.assertTrue(any("duration_s" in w for w in m["warnings"]), m["warnings"])
+
+    def test_render_saved_as_utf16(self):
+        # Windows PowerShell 5.1's ">" and Notepad's "Unicode" write UTF-16 with a BOM.
+        utf16 = self.render("utf16.json", {"beat": "trap", "tempo_bpm": 102.0, "duration_s": 144.29647}, "utf-16")
+        self.assertEqual(form_rows(melody_map.build_map(FIXTURE, production=utf16)), TRAP_FORM)
+
+    def test_long_phrase_warns(self):
+        # A Twinkle-style tune: six quarter notes and a half note per two-bar line,
+        # with no rest and no held note, so phrasing by ear finds one 12-bar phrase.
+        tune = []
+        for line_no in range(6):
+            start = line_no * 8.0
+            tune += [(start + i, 1.0, 60 + i % 5) for i in range(6)] + [(start + 6.0, 2.0, 60)]
+        path = os.path.join(self.dir, "twinkle.mid")
+        write_midi(path, [("melody", 0, tune)])
+        m = melody_map.build_map(path)
+        self.assertEqual(note_counts(m), [42])
+        self.assertEqual(len(m["warnings"]), 1, m["warnings"])
+        self.assertIn("P1 spans 12 bars", m["warnings"][0])
+        self.assertIn("--phrase-bars 2", m["warnings"][0])
+        self.assertIn("Warnings:", melody_map.render_text(m))
+
+        # Rerun as the warning says: six two-bar lines, and no warning.
+        m = melody_map.build_map(path, phrase_bars=2)
+        self.assertEqual(note_counts(m), [7] * 6)
         self.assertEqual(m["warnings"], [])
 
     def test_non_poprap_production_warns(self):

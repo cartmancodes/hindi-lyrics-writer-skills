@@ -1,9 +1,11 @@
 """Check a syllable-split lyric against a melody map.
 
-Usage: python3 scripts/fit_check.py MAP.json|SOURCE LYRICS.txt [--json]
+Usage: python3 scripts/fit_check.py SOURCE|MAP.json LYRICS.txt [--json]
 
-MAP.json is the output of melody_map.py --json; anything else is passed to
-melody_map.build_map (a take folder, its parent, or a .mid file).
+SOURCE is what melody_map.py reads (a take folder, its parent, or a .mid
+file); the map is built on the spot. A file ending .json is read as a map
+saved from melody_map.py --json. Text files may be UTF-8 (with or without a
+BOM) or UTF-16/32 with a BOM, as Windows PowerShell's ">" writes them.
 
 The lyric file holds one line per phrase, in Devanagari or Roman, with
 syllables split by "-" inside words and spaces between words. Each "_" is
@@ -15,21 +17,23 @@ For example the line
 
 fills seven notes: ते री ग ली में शाम, with शाम held over onto the seventh.
 
-Only a syllable count that differs from the phrase's note count fails a
-lyric (exit 1). Held notes, same-rhythm lines, strong beats and line endings
-are notes to read by ear.
+A lyric fails (exit 1) when a line's syllable count differs from its
+phrase's note count, or when its lines don't match the phrases one to one:
+a different number of lines and phrases, a label that names no phrase,
+labels on some lines but not others, and with labels, a phrase with no line
+or a label used twice. Held notes, same-rhythm lines, strong beats and line
+endings are notes to read by ear. Input errors exit 2.
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 import unicodedata
 from dataclasses import dataclass
 
-from melody_map import SYMBOLS, MapError, build_map
+from melody_map import SYMBOLS, MapError, build_map, read_text
 
 HOLD_WELL = "holds well"
 HOLD_CHECK = "sing it to check"
@@ -197,12 +201,24 @@ def _map_lines(phrases: list[dict], lines: list[LyricLine], problems: list[str])
         return []
     if labelled:
         pairs = []
+        seen: dict[str, list[int]] = {}
         for line in lines:
             if line.phrase_id in by_id:
                 pairs.append((line, by_id[line.phrase_id]))
+                seen.setdefault(line.phrase_id, []).append(line.line_no)
             else:
                 ids = ", ".join(by_id) or "none"
                 problems.append(f"line {line.line_no}: {line.phrase_id} is not a phrase in the map (phrases: {ids})")
+        for phrase_id, line_nos in seen.items():
+            if len(line_nos) > 1:
+                where = ", ".join(map(str, line_nos))
+                problems.append(f"{phrase_id} is labelled on more than one line (lines {where}); give each phrase one line")
+        missing = [phrase_id for phrase_id in by_id if phrase_id not in seen]
+        if missing:
+            problems.append(
+                f"{', '.join(missing)} {'has' if len(missing) == 1 else 'have'} no line; "
+                "give every phrase a labelled line"
+            )
         return pairs
     if len(lines) != len(phrases):
         notes = ", ".join(str(len(p["notes"])) for p in phrases)
@@ -393,8 +409,7 @@ def render_text(report: dict, m: dict) -> str:
 def _load_map(source: str) -> dict:
     if not source.lower().endswith(".json"):
         return build_map(source)
-    with open(source, encoding="utf-8-sig") as f:
-        m = json.load(f)
+    m = json.loads(read_text(source))
     if not isinstance(m, dict) or not isinstance(m.get("phrases"), list):
         raise MapError(f"{source} is not a melody map (no phrases list); make one with melody_map.py --json")
     return m
@@ -407,14 +422,15 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="fit_check.py", description="Check a syllable-split lyric against a melody map."
     )
-    parser.add_argument("map", metavar="MAP.json|SOURCE", help="melody_map.py --json output, or a take folder or .mid")
+    parser.add_argument(
+        "map", metavar="SOURCE|MAP.json", help="a take folder, its parent or a .mid; or a map saved by melody_map.py --json"
+    )
     parser.add_argument("lyrics", metavar="LYRICS.txt", help="the lyric, one line per phrase, syllables split with -")
     parser.add_argument("--json", action="store_true", help="print the report as JSON")
     args = parser.parse_args(argv)
     try:
         m = _load_map(args.map)
-        with open(args.lyrics, encoding="utf-8-sig") as f:
-            lines = parse_lyrics(f.read())
+        lines = parse_lyrics(read_text(args.lyrics))
     except (MapError, ValueError, OSError) as e:
         print(f"fit_check: error: {e}", file=sys.stderr)
         return 2
