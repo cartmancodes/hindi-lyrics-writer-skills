@@ -36,7 +36,7 @@ A working map from rasa to song (an editorial synthesis, not a measured scheme):
 | स्वाधीनभर्तृका (svaa-dheen-bhar-tri-kaa) | "One having her husband in subjection" | playful orders, teasing |
 | कलहांतरिता (ka-la-haan-ta-ri-taa) | "One separated by quarrel" | regret, the apology not yet made |
 | खंडिता (khan-di-taa) | "One enraged with her lover", who spent the night elsewhere | accusation, the evidence |
-| विप्रलब्धा (vip-ra-lab-dhaa) | "One deceived by her lover", who waits all night for a broken promise | waiting all night, food going cold |
+| विप्रलब्धा (vip-ra-lab-dhaa) | "One deceived by her lover", who waits all night for a broken promise | waiting all night (food or tea gone cold is stock; see [Clichés](#clichés)) |
 | प्रोषितभर्तृका (pro-shit-bhar-tri-kaa) | "One with a sojourning husband" | letters, calls across time zones, the migrant's absence |
 | अभिसारिका (a-bhi-saa-ri-kaa) | "One going to meet her lover", braving storms | sneaking out; the anklet that might give her away |
 
@@ -73,6 +73,19 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 
 **Under-used city images** (an inference; no attested lyrics were found for them): the local train or metro, the tea stall, the phone screen, a rented room, the tiffin box, a traffic signal, a power cut. One of them in a line makes a scene; a roll-call of them makes a catalogue. Amitabh Bhattacharya's tea-and-biscuit line came from watching people dip biscuits at a studio tea break, something "every Indian" can relate to ([Scroll.in, 2015](https://scroll.in/reel/800869/film-lyricist-amitabh-bhattacharya-if-we-write-what-we-find-in-everyday-usage-that-creates-a-connection)). Varun Grover deliberately brings in words "deemed unmusical", such as मछली (machh-lee, "fish"): "there is nothing like musical or unmusical" ([The Quint, 2024](https://www.thequint.com/lifestyle/art-and-culture/varun-grover-interview-films-cinema)).
 
+### Taken images
+
+These props are taken: the ones this skill uses as examples, plus पारा. Writers who read this skill reach for them first, so they turn up in song after song. Never make one of them the song's title or its central image:
+- छाता, छतरी · chhaa-taa, chhat-ree · umbrella
+- चाय · chaay · tea, the tea stall
+- फ़ोन · fon · phone, a phone screen lighting up
+- चार्जर · chaar-jar · charger
+- मेट्रो, लोकल · met-ro, lo-kal · metro, local train
+- राशन की दुकान · raa-shan kee du-kaan · ration shop
+- पारा · paa-raa · mercury: the temperature, or a temper
+
+"It's on the under-used list" is not a reason. That list says what film songs lack, not what is still free here. Take the object from this song's situation: the one this character owns and no example in this skill names.
+
 ### Seven ways to update an old image
 
 Images stay alive when they are concrete props in a specific situation, and go stale when they are stacked as background mood. These seven moves are an editorial list built from the sourced models named under each.
@@ -107,17 +120,22 @@ A cliché fails when it does the work the situation should be doing. One familia
 
 **Saturated words.** Never let these carry the weight of a line: दिल (dil), प्यार (pyaar), इश्क़ (ishq), मोहब्बत (mo-hab-bat), जान (jaan), नज़र (na-zar), ज़िंदगी (zin-da-gee), चाँद (chaand), दीवाना (dee-vaa-naa). The first group is sourced (corpus, Grover, Naik, Gulzar's moon). The romantic stock that follows is compiled from common practice, with no frequency data: सनम (sa-nam, "beloved"), क़सम (qa-sam, "vow"), इंतज़ार (in-ta-zaar, "waiting"), तन्हाई (tan-haa-ee, "loneliness"), जुदाई (ju-daa-ee, "separation"), धड़कन (dhad-kan, "heartbeat"), साँसें (saan-sen, "breaths"), ख़्वाब (khvaab, "dream"), मंज़िल (man-zil, "destination"), आसमान (aas-maan, "sky"), आँसू (aan-soo, "tears"), दर्द (dard, "pain"), ग़म (gham, "sorrow"), सुकून (su-koon, "peace"), and the monsoon set सावन (saa-van, "monsoon month"), बारिश (baa-rish, "rain"), बादल (baa-dal, "cloud"), भीगना (bheeg-naa, "to get soaked").
 
-**Stock phrases** (compiled): दिल तोड़ना (dil tod-naa, "break a heart"), पहली नज़र (peh-lee na-zar, "first sight"), तेरे बिना (te-re bi-naa, "without you"), सात जनम (saat ja-nam, "seven lifetimes"), चाँद-तारे तोड़ लाना (chaand-taa-re tod laa-naa, "bring down the moon and stars"), तू ही मेरी दुनिया (too hee me-ree du-ni-yaa, "you are my world"), पल पल (pal pal, "every moment").
+**Stock phrases** (compiled): दिल तोड़ना (dil tod-naa, "break a heart"), पहली नज़र (pah-lee na-zar, "first sight"), तेरे बिना (te-re bi-naa, "without you"), सात जनम (saat ja-nam, "seven lifetimes"), चाँद-तारे तोड़ लाना (chaand-taa-re tod laa-naa, "bring down the moon and stars"), तू ही मेरी दुनिया (too hee me-ree du-ni-yaa, "you are my world"), पल पल (pal pal, "every moment").
+
+**Stock signs** (compiled): food or tea gone cold while someone waits, as in चाय ठंडी हो गई (chaay than-dee ho ga-ee, "the tea went cold").
 
 **Predictable rhyme chains.** Flag a rhyme the listener can guess from the line before. Only the first and last chains are documented (Bhattacharya; "Kesariya"); the rest are compiled from common practice:
-1. दिल – मंज़िल – मुश्किल – क़ाबिल – शामिल – महफ़िल · dil, man-zil, mush-kil, qaa-bil, shaa-mil, meh-fil · heart, destination, hard, worthy, included, gathering
+1. दिल – मंज़िल – मुश्किल – क़ाबिल – शामिल – महफ़िल · dil, man-zil, mush-kil, qaa-bil, shaa-mil, mah-fil · heart, destination, hard, worthy, included, gathering
 2. प्यार – यार – इंतज़ार – बेक़रार – बहार · pyaar, yaar, in-ta-zaar, be-qa-raar, ba-haar · love, friend, waiting, restless, spring
 3. सनम – क़सम – ग़म – सितम – जनम · sa-nam, qa-sam, gham, si-tam, ja-nam · beloved, vow, sorrow, cruelty, lifetime
 4. रात – बात – साथ – हाथ – जज़्बात – बरसात · raat, baat, saath, haath, jaz-baat, bar-saat · night, talk, together, hand, feelings, rains
 5. तन्हाई – जुदाई – रुसवाई – परछाई · tan-haa-ee, ju-daa-ee, rus-vaa-ee, par-chhaa-ee · loneliness, separation, disgrace, shadow
 6. दीवाना – अफ़साना – ज़माना – बहाना · dee-vaa-naa, af-saa-naa, za-maa-naa, ba-haa-naa · crazy, tale, the world, excuse
 7. नज़र – असर – ख़बर – सफ़र · na-zar, a-sar, kha-bar, sa-far · gaze, effect, news, journey
-8. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan · stories, safes ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
+8. पानी – कहानी – जवानी – निशानी – पुरानी – दीवानी · paa-nee, ka-haa-nee, ja-vaa-nee, ni-shaa-nee, pu-raa-nee, dee-vaa-nee · water, story, youth, keepsake, old, crazy (f.)
+9. शाम – नाम – जाम – काम – पैग़ाम – सलाम · shaam, naam, jaam, kaam, pai-ghaam, sa-laam · evening, name, a glass of wine, work, message, greeting
+10. सहारा – किनारा – दोबारा – नज़ारा – आवारा · sa-haa-raa, ki-naa-raa, do-baa-raa, na-zaa-raa, aa-vaa-raa · support, shore, again, view, drifter
+11. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan · stories, safes ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
 
 **Diagnose, then replace.** Work out what job the cliché is doing, then use the matching move. All replacement lines are (example).
 
@@ -193,4 +211,4 @@ Grover said he was struck by "the simple yet evocative metaphor of 'rail'".
 7. **Register seam.** Does an English word, or a sudden Sanskrit or Persian one, break a soft line? See [craft-reference.md](craft-reference.md#register).
 8. **Earned devotion.** Does a Sufi or devotional word pass the test above?
 9. **Familiar anchor.** Keep one singable, familiar word in the hook ("a little bit of predictability also works") and spend the surprises in the verses.
-10. **Double meaning.** Can one word carry two readings? Irshad Kamil: "I always try to write lines with multiple meaning" ([Caravan, 2013](https://caravanmagazine.in/reviews-and-essays/something-sing-about)).
+10. **Double meaning.** Can one word carry two readings? Irshad Kamil: "I always try to write lines with multiple meaning" ([Caravan, 2013](https://caravanmagazine.in/reviews-and-essays/something-sing-about)). The first reading, heard alone, must be the one you mean: a double meaning adds a second reading and never replaces the first. "The verse explains it" does not count, because the hook and the outro sing the mukhda alone.

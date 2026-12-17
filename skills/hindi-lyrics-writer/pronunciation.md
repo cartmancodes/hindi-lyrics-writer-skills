@@ -17,7 +17,7 @@ Each sung line gets three layers, in this order:
 
 1. **Devanagari master.** The canonical text. Standard spelling, the nuqta where the word's origin calls for it, chandrabindu (ँ) and anusvara (ं) used correctly, and one spelling per word for the whole song (always ज़िंदगी, never sometimes जिंदगी). This is the line a human singer reads and the line pasted into an AI singer.
 2. **Singer's romanization.** The spoken form in the house style below, split into syllables the same way as the fit (`te-ree ga-lee`). It is for singers who do not read Devanagari, and it is the source of any one-word respelling for an AI singer.
-3. **English gloss.** What the line means, not a word-for-word crib.
+3. **English gloss.** What the Hindi says, in plain English and no more: no subject, possessor, quantity or intensity the line doesn't have. A line that drops its subject gets a gloss that drops it too. When the line needs the missing word to be understood, write it on a separate note line under the gloss (`note: her bags, not his`), or fix the line.
 
 At the top of the sheet, a short **pronunciation note** lists only the words a singer could get wrong: nuqta words, retroflex words, minimal-pair risks, and any schwa deliberately restored for the melody.
 
@@ -58,6 +58,7 @@ Rules:
 - **e, o, ai and au are always long.** They need no doubling. `fit_check.py` reads e and o as long and any two-letter vowel as long, so it agrees.
 - **ऑ (ॉ), the open o of English "off", is written o** and is long, as `fit_check.py` reads both ॉ and o. The pronunciation note names it where the quality matters: "बॉस (bos): ऑ, open o".
 - **a, i and u are always short.** Never write a single a for आ: kyaa (क्या), not kya.
+- **अ next to ह is said close to e** in standard Hindi: शहर · sha-har · "city" sounds nearly "sheh-her", and कहना · kah-naa · "to say" nearly "keh-naa". That is the right sound; never tell a singer to avoid it. The house style still writes a (पहली · pah-lee · "first"; महफ़िल · mah-fil · "gathering"), because the vowel is short and `fit_check.py` reads e as long.
 
 ### Nasal vowels
 

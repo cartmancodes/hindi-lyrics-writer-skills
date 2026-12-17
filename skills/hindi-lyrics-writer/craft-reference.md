@@ -279,7 +279,7 @@ Decide the singer's gender before writing, and keep every first-person form cons
 
 | Device | What it is | (example), original |
 |---|---|---|
-| अनुप्रास (a-nu-praas) | the same sound repeated close together | छत पे छतरी छोड़ आई · chhat pe chhat-ree chhod aa-ee · "I left the umbrella on the roof" (f.) |
+| अनुप्रास (a-nu-praas) | the same sound repeated close together | छत पे छतरी छोड़ आई · chhat pe chhat-ree chhod aa-ee · "left the umbrella on the roof" (f.) |
 | यमक (ya-mak) | one word twice, two meanings | कल जो खोया, वो कल पाऊँगी · kal jo kho-yaa, vo kal paa-oon-gee · "what I lost yesterday I'll find tomorrow" (f.); कल is both "yesterday" and "tomorrow" |
 | श्लेष (shlesh) | one word carrying two meanings at once | बारिश थमी तो शहर का पानी उतर गया · baa-rish tha-mee to sha-har kaa paa-nee u-tar ga-yaa · "the rain stopped and the city's water went down", and पानी उतरना is also "to lose face", from पानी in the sense of honour, the sense Rahim's doha रहिमन पानी राखिये plays on ([Hindi Wikipedia: अलंकार](https://hi.wikipedia.org/wiki/अलंकार_(साहित्य)), which gives the doha as its shlesh example). The idiom itself is general usage; check it in an idiom dictionary |
 | उपमा (up-maa) | simile with सा / सी / जैसे | उसकी हँसी प्रेशर कुकर की सीटी-सी · us-kee ha~-see pre-shar ku-kar kee see-tee-see · "her laugh like a pressure cooker's whistle" |

@@ -245,6 +245,7 @@ Checklist, the rest:
 - **Rhyme.** तार/उधार and सामान/मकान: strip nothing, and the nouns still rhyme on the root. Neither pair is in the rhyme chains of [imagery-and-cliches.md](imagery-and-cliches.md#clichés).
 - **Clichés.** None of the saturated words. The emotion is never named.
 - **Camera.** Wires, packed bags, a ladder, a house: each line can be filmed.
+- **Shape.** Three lines carry a finite verb: बाँधे and ली with the subject dropped, and P2 a full sentence, सामान बँध गया. Only P4 is verbless, inside the limit of two. Heard alone, with no verse, the four lines still say it: wires up, bags packed, a house empty tomorrow.
 
 ### 6. The lyric sheet
 
@@ -255,13 +256,14 @@ Singer: male (no line marks gender) · addresses: तू (no line names her yet)
 [Mukhda] bars 1-8
 P1  छत पे बाँधे तार
     chhat pe baan-dhe taar
-    "I've strung the wires across the roof"
+    "strung wires on the roof"
 P2  बँध गया सामान
     ba~dh ga-yaa saa-maan
-    "your bags are packed"
+    "the bags are packed"
+    note: her bags; the line doesn't say whose
 P3  सीढ़ी ली उधार
     see-dhee lee u-dhaar
-    "borrowed a ladder for it"
+    "borrowed a ladder"
 P4  कल सूना मकान
     kal soo-naa ma-kaan
     "tomorrow, a hollow house"
@@ -270,9 +272,10 @@ Pronunciation notes: सीढ़ी (seeRhee): ढ़ is a flap, not a stop. �
 For AI singers: give the Devanagari lines; no respellings needed yet.
 
 Form: Hook 1 and Hook 2 sing the mukhda twice each. Outro: P1-P2.
+Verse: not written. Ask for one and I'll write the 16 bars to the Form block's budgets.
 ```
 
-The 16-bar rap verse is a separate job, written to the budgets in the Form block ([hinglish-and-rap.md](hinglish-and-rap.md#rap-verse-craft)).
+Nothing in the brief asks for a verse, so the sheet offers it in one line instead of writing it. The 16-bar rap verse is written only when the person asks for a verse, a rap or a whole song, to the budgets in the Form block ([hinglish-and-rap.md](hinglish-and-rap.md#rap-verse-craft)).
 
 ---
 
