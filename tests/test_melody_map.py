@@ -140,6 +140,9 @@ class MelodyMapTest(unittest.TestCase):
         m = melody_map.build_map(FIXTURE, production=trap)
         self.assertEqual(form_rows(m), TRAP_FORM)
         self.assertIn("60.1 bars", m["form"]["intro_from"])
+        # A render tempo off only by float noise names no tempo of its own.
+        m["form"]["tempo_bpm"] = m["tempo_bpm"] + 1e-12
+        self.assertIn("Form (pop-rap; the melody", melody_map.render_text(m))
 
         # A length that fits neither form keeps the closer one and says so.
         odd = self.render("odd.json", {"tempo_bpm": 102.0, "duration_s": 120.0})

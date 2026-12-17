@@ -152,7 +152,7 @@ python3 <skill-dir>/scripts/fit_check.py <take-folder> lyric.txt
 ```
 
 - `<skill-dir>` is the skill folder: `skills/hindi-lyrics-writer` in this repo, or wherever you copied it.
-- `<take-folder>` is a music-decoder take folder, its `takes/<hook>/` parent when that holds one take, or any `.mid` file. `fit_check.py` builds the map from it itself.
+- `<take-folder>` is a music-decoder take folder, its `takes/<hook>/` parent when that holds one take, or any `.mid` file. `fit_check.py` builds the map from it itself, with the default track and phrasing; if you used `--track` or `--phrase-bars`, save the map as below and pass `map.json` instead.
 - To keep the map as a file, run `melody_map.py <take-folder> --json > map.json` and pass `map.json` to `fit_check.py` in place of the folder. In Windows PowerShell 5.1, `>` writes UTF-16; `fit_check.py` reads that too, and also lyric files saved as UTF-8 or as Notepad's "Unicode".
 - On Windows, `python3` may be `py -3` or `python`.
 

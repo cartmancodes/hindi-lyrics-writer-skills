@@ -29,7 +29,7 @@ python3 <skill-dir>/scripts/melody_map.py SOURCE [--production RENDER.json]
 python3 <skill-dir>/scripts/fit_check.py SOURCE lyric.txt
 ```
 
-Give both scripts the same SOURCE; `fit_check.py` builds the map itself, so no file is redirected and nothing depends on the shell's encoding.
+Give both scripts the same SOURCE; `fit_check.py` builds the map itself, so no file is redirected and nothing depends on the shell's encoding. That map uses the default track and phrasing only: if you ran `melody_map.py` with `--track` or `--phrase-bars`, save that map with `--json > map.json` (below) and pass `map.json` to `fit_check.py` instead of SOURCE.
 
 **`melody_map.py SOURCE`** reads a take folder, its parent (when it holds one take) or a `.mid` file.
 - Without `--json` it prints the map for reading: key, tempo, bars, chords per bar when `composition.json` is present, then each phrase with its syllable count, a rhythm letter, and per note its bar and beat, length in beats, length class (`short`, `medium`, `long`, `held`), `strong` beat and pitch. Phrases that share a letter share a rhythm.

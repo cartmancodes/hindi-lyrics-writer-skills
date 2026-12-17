@@ -434,7 +434,7 @@ def render_text(m: dict) -> str:
     if form:
         lines.append("")
         bpm = form.get("tempo_bpm") or m["tempo_bpm"]
-        at = f" at {bpm:g} bpm" if bpm != m["tempo_bpm"] else ""
+        at = f" at {bpm:g} bpm" if abs(bpm - m["tempo_bpm"]) >= 0.01 else ""
         lines.append(f"Form ({form['style']}{at}; the melody plays {form['passes']} times per hook section):")
         if form.get("intro_from"):
             lines.append(f"  (intro length: {form['intro_from']})")
