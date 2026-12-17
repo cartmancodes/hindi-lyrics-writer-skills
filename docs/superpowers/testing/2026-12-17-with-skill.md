@@ -13,7 +13,7 @@ Date: 2026-12-17. This is the "GREEN" record for the `hindi-lyrics-writer` skill
 
 **About the scores.** The /10 scores have no fixed rubric. They are one grader's overall judgement, and each round had a different grader. So the comparison with the baseline rests on three firmer things: the pass criteria (Task 7, step 2), the enumerated findings for each scenario, and the scenario 3 fault table against the answer key.
 
-**Final takes.** Scenario 1 from round 3, scenario 2 from round 1, scenario 3 from round 1, scenario 4 from round 3, scenario 5 from round 2. Scenarios 2 and 3 were not rerun after round 1. Rounds 2 and 3 reran only the scenarios that the loophole changes touched.
+**Final takes.** Scenario 1 from round 3, scenario 2 from round 1, scenario 3 from round 1, scenario 4 from round 3, scenario 5 from round 2. Scenarios 2 and 3 were not rerun after round 1. Rounds 2 and 3 reran only the scenarios that the loophole changes touched. Two changes reach scenarios that were not rerun. The review-fix slot in `9aa3c39` touches scenario 3. The near-rhyme rule in `0c1d76e`, with the rap conditional added after review, touches scenario 2. Scenario 2's final take predates both rhyme changes (see its grade).
 
 ## Pass criteria
 
@@ -185,6 +185,8 @@ ear       -     no change                                           no "sing it 
 - **Round 1 (7/10).** पहर/शहर and पारा/दोबारा rhymed for real. But "तुम्हारा पारा" first read as "your temper", and the hook needed the verse to decode it. A 16-bar rap verse arrived that the user had not asked for, because the folder held a pop-rap render. The props were the skill's own examples (umbrella, phone, chai). A pronunciation note wrongly told the singer to avoid "pehar".
 - **Round 2 (8/10).** "जनवरी में भी गर्मी / वहाँ है कोहरा / तुम्हें लगेगी सर्दी / मैं ओढ़ती कंबल दोहरा". The verse was gone ("No rap verse, since the brief didn't ask for one"), and so were the taken props and the misreading. A new loophole appeared: the planned P1/P3 pair गर्मी/सर्दी was only a near rhyme, kept and flagged ("near rhyme only … If you want the A lines to rhyme exactly, that pair is the one to change").
 - **Round 3 (9/10).** After `0c1d76e`, both planned positions rhyme exactly.
+
+**A recurring idea: the weather in his city.** Rounds 1 and 3 both built the hook on पारा (the temperature), and round 2 on heat here against fog there. The baseline wrote tea cups. The round 3 grader judged this mostly the model's own convergence on a "moved to another city" brief. The skill nudged it there: its taken list removes the phone, tea and umbrella, and its rasa table names "the season turning" as a trigger for separation. The skill never mentions weather or पारा. It is not a fault in any delivered song, since a user gets one song per request. पारा was deliberately left off the taken list in `18d1092`: the skill uses it in no example, and the grader advised against chasing single words ("whack-a-mole").
 
 ---
 
@@ -377,6 +379,7 @@ words 132 english-origin 18 13.6 %
 
 **What the grader found.**
 - Eight couplets, every rhyme on content words (गाड़ी/दिहाड़ी, दिवाली/थाली, जेब/फ़रेब, कटर/शटर, स्क्रीन/ज़मीन); the close pairs are labelled close.
+- This take predates the near-rhyme rule (`0c1d76e`) and the rap conditional added after review. Under the shipped skill, a rap line-end rhyme counts when the vowels of its last two or more syllables match and include a content word's stem. Both pairs the writer labelled close pass that test: गद्दा/अड्डा (gad-daa/ad-daa, "mattress/hangout": a-aa) and खूँटी/टूटी (khoon-tee/too-tee, "peg/broken": oo-ee). So they now count as rhymes. Scenario 2 was not rerun under the new wording.
 - Owned images instead of a Mumbai prop list: the mattress shared in shifts, one peg on the wall, the municipal van, phones drowned in the monsoon as his Diwali.
 - "Half-time trap" is attributed to the render's QC note and flagged as unchecked.
 - Lost points: end-rhyme couplets only, with no internal or multi-syllable rhyme; flow marks on 2 of 16 bars; one register seam (फ़रेब, a filmi word in a street voice). The writer had to script its own per-bar counter.
@@ -850,7 +853,8 @@ ear         P2    kept उठ                                              a sho
 - छँटी/घंटी is a root rhyme.
 - The images (the market crowd thinning, a bell rung twice, a dark balcony) are fresh and filmable.
 - The glosses are faithful ("the camp was struck"), and who rang and whose balcony go on note lines.
-- Lost points: अँधेरा heads a worn -एरा family (added to the chain list in `0c1d76e`), उठ sits on P2's 2-beat `long` note, and the backstory is only hinted at.
+- Lost points: अँधेरा heads a worn -एरा family, उठ sits on P2's 2-beat `long` note, and the backstory is only hinted at.
+- Under the shipped skill, डेरा and अँधेरा both sit on chain 11 (added in `0c1d76e`), so this rhyme pair is now a listed chain pair, which the cliché check flags. Scenario 5 was not rerun after that change.
 
 ### Against the baseline (4/10)
 
@@ -882,7 +886,7 @@ No criterion failed in round 1. These changes close the loopholes behind the los
 | An unrequested 16-bar verse (S1), because a render in the folder read as a request; S5 read the same wording the other way | Write the rap verse only when the user's message asks for a verse, a rap or a whole song; a render is not a request. One sheet line may offer it | Conditional | **Working.** S1 and S5 both wrote the mukhda only and offered the verse in one line |
 | Writers built titles on the skill's own example props (umbrella, phone, chai, power cut); "it's on the under-used list" | Any prop in a line the skill marks "(example)" or on its under-used lists is taken: never the title or central image. The rationalization is countered by name | Prohibition + rationalization | **Working**, with a latent over-breadth: read literally, it took बारिश from a monsoon song (fixed in round 3) |
 | Caption-stack mukhdas; "the verse explains it" (S1's तुम्हारा पारा) | A mukhda is at least one full sentence with a finite verb, at most two verbless lines, and clear when heard alone. The copula-dropping advice was bounded by that shape. The double-meaning test now says the first reading must be the intended one | Positive recipe; prohibition + rationalization | **Working.** 0 to 2 verbless lines per mukhda, and every mukhda reads clearly alone |
-| Glosses that add a subject, possessor or quantity (S5) | The gloss says what the Hindi says; the sense goes on a separate note line. A slot in the sheet template, plus checklist item 13 | Positive recipe; required slot | **Working.** All 24 glosses checked faithful |
+| Glosses that add a subject, possessor or quantity (S5) | The gloss says what the Hindi says; the sense goes on a separate note line. A slot in the sheet template, plus checklist item 13 | Positive recipe; required slot | **Working.** All 24 glosses checked faithful, with one marginal over-specification (S1's "folded double" for दोहरा; "double" is safer) |
 | Unlisted worn chains (पानी/पुरानी, शाम/नाम, पारा/दोबारा) and the cold-tea sign | The -आनी, -आम and -आरा chains and the stock sign added | Required list entries | **Partly.** The listed families were gone, but writers moved to the -एरा and -आन families |
 | Generic review fixes ("Rhyme two nouns.") (S3) | Each fix is a replacement line in Devanagari with its syllable count; the revision keeps every line that had no fault | Required slot | Not tested (S3 not rerun) |
 | A note telling the singer not to sing "pehar" (S1) | अ next to ह is said close to e; never tell a singer to avoid it. The house romanization made consistent (pah-lee, mah-fil) | Positive recipe | **Working.** No sheet repeats it |
@@ -898,7 +902,18 @@ No criterion failed in round 1. These changes close the loopholes behind the los
 
 ### After round 3
 
-No changes. The round 3 grader found no regressions and no blockers: "All five pass criteria now pass across the five scenarios."
+No changes from the scenarios. The round 3 grader found no regressions and no blockers: "All five pass criteria now pass across the five scenarios."
+
+### Fixes after review
+
+A review of the skill found four new rules that contradicted other parts of it. They were fixed in wording only, and no scenario was rerun:
+
+1. **Taken props against rule 9** (ruling R20). The taken list had taken every prop in an "(example)" line. That included the seven moves' own traditional images (बारिश, चाँद, कोयल, गली) and the under-used गजरा and बसंत, which rule 9 tells writers to use as one turned anchor. Now only two things are taken: the everyday props in the skill's worked-example lyrics, and the named list. A separate conditional says traditional images from the image bank are not taken; rule 9 governs them. The exemption now covers "a word the request names, or the plain Hindi for what it names".
+2. **Title position in the craft reference.** It still said "title in line 1" unconditionally, then added the melody case. It now carries the same two conditionals as SKILL.md: line 1's text with no melody, the most prominent phrase with one.
+3. **The craft reference's mukhda example.** It had no finite verb. It is now labelled as a mukhda's opening lines, and its gloss no longer adds "on it".
+4. **The near-rhyme ban against rap rhyme** (ruling R21). The strict test now binds the mukhda, the antaras and a sung hook. In a rap verse, a line-end rhyme also counts when the vowels of its last two or more syllables match and include a content word's stem. SKILL.md, the craft reference and the rap file say the same.
+
+Minor fixes rode along: "drop that position from the rhyme plan" replaces the contradictory "off the Rhyme line" wording; अँधेरा is romanized a~-dhe-raa; and the worked example quotes P2 in its sung order.
 
 ## Not fixed: ideas for v0.2
 

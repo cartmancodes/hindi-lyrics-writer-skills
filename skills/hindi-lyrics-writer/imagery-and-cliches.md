@@ -75,7 +75,7 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 
 ### Taken images
 
-Any prop in a line this skill marks "(example)" (every Hindi line in [examples.md](examples.md) is one), or in an under-used row or list above, is taken. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image. A word the user's message names is never taken: rain in a monsoon song, the city they moved to. The ban covers the props you choose. Among them:
+The everyday, modern props in this skill's own worked-example lyrics are taken: the worked fit and the before/after fixes in [examples.md](examples.md), and the example lines in [craft-reference.md](craft-reference.md) and [hinglish-and-rap.md](hinglish-and-rap.md). So is every prop on this list. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image:
 - छाता, छतरी · chhaa-taa, chhat-ree · umbrella
 - चाय · chaay · tea, the tea stall
 - फ़ोन · fon · phone, a phone screen lighting up
@@ -86,6 +86,10 @@ Any prop in a line this skill marks "(example)" (every Hindi line in [examples.m
 - टिफ़िन · ti-fin · tiffin box
 
 "It's on the under-used list" is not a reason. That list says what film songs lack, not what is still free here. Take the object from this song's situation: the one this character owns and no example in this skill names.
+
+A word the request names, or the plain Hindi for what it names, is never taken: बारिश · baa-rish · rain, when the user asks for a monsoon song; the city they say they moved to. The ban covers the props you choose.
+
+Traditional images from the [image bank](#image-bank) are not taken, even where a move below uses one as its example: बारिश · baa-rish · rain, चाँद · chaand · moon, कोयल · ko-yal · koel, गली · ga-lee · lane, गजरा · gaj-raa · jasmine string, बसंत · ba-sant · spring, and the rest of the table. Rule 9 governs them: at most one per song, as an anchor turned by one of the seven moves.
 
 ### Seven ways to update an old image
 
@@ -136,7 +140,7 @@ A cliché fails when it does the work the situation should be doing. One familia
 8. पानी – कहानी – जवानी – निशानी – पुरानी – दीवानी · paa-nee, ka-haa-nee, ja-vaa-nee, ni-shaa-nee, pu-raa-nee, dee-vaa-nee · water, story, youth, keepsake, old, crazy (f.)
 9. शाम – नाम – जाम – काम – पैग़ाम – सलाम · shaam, naam, jaam, kaam, pai-ghaam, sa-laam · evening, name, a glass of wine, work, message, greeting
 10. सहारा – किनारा – दोबारा – नज़ारा – आवारा · sa-haa-raa, ki-naa-raa, do-baa-raa, na-zaa-raa, aa-vaa-raa · support, shore, again, view, drifter
-11. तेरा – मेरा – सवेरा – अँधेरा – बसेरा – डेरा – घेरा · te-raa, me-raa, sa-ve-raa, an-dhe-raa, ba-se-raa, de-raa, ghe-raa · yours, mine, dawn, darkness, a nest, a camp, a ring
+11. तेरा – मेरा – सवेरा – अँधेरा – बसेरा – डेरा – घेरा · te-raa, me-raa, sa-ve-raa, a~-dhe-raa, ba-se-raa, de-raa, ghe-raa · yours, mine, dawn, darkness, a nest, a camp, a ring
 12. जान – पहचान – अनजान – अरमान – आसमान – मेहमान – तूफ़ान · jaan, pah-chaan, an-jaan, ar-maan, aas-maan, meh-maan, too-faan · life (and "darling"), recognition, stranger, longings, sky, guest, storm
 13. स्टोरियाँ – तिजोरियाँ · sto-ri-yaan, ti-jo-ri-yaan · stories, safes ("Kesariya", 2022; see [hinglish-and-rap.md](hinglish-and-rap.md#code-switching))
 

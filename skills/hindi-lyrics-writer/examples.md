@@ -245,7 +245,7 @@ Checklist, the rest:
 - **Rhyme.** तार/उधार and सामान/मकान: strip nothing, and the nouns still rhyme on the root. Neither pair is in the rhyme chains of [imagery-and-cliches.md](imagery-and-cliches.md#clichés).
 - **Clichés.** None of the saturated words. The emotion is never named.
 - **Camera.** Wires, packed bags, a ladder, a house: each line can be filmed.
-- **Shape.** Three lines carry a finite verb: बाँधे and ली with the subject dropped, and P2 a full sentence, सामान बँध गया. Only P4 is verbless, inside the limit of two. Heard alone, with no verse, the four lines still say it: wires up, bags packed, a house empty tomorrow.
+- **Shape.** Three lines carry a finite verb: बाँधे and ली with the subject dropped, and P2 a full sentence, बँध गया सामान. Only P4 is verbless, inside the limit of two. Heard alone, with no verse, the four lines still say it: wires up, bags packed, a house empty tomorrow.
 
 ### 6. The lyric sheet
 

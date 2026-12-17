@@ -17,10 +17,10 @@ Contents:
 
 **The classic film form.** A Hindi film song has a मुखड़ा (mukh-daa, "face"), the opening lines that return as a refrain, and two or three अंतरे (an-ta-re, "verses") on a different tune from the mukhda. The last line of each antara leads back into the mukhda ([Songs of Yore, "Where is the mukhada gone"](https://www.songsofyore.com/where-is-the-mukhada-gone-where-is-antara-gone/)). A blog anatomy of the form calls the mukhda the song's "face" that says briefly what it is about, and the antaras "the heart or the soul of the song", each expanding on it ([Apna Sangeet blog, 2008](https://musicalchords.blogspot.com/2008/10/clinical-view-of-hindi-cinema-song.html)). Hindi navgeet practice states the same shape as rules: one mukhda and two or three antaras, balanced line lengths so the song stays singable, and **the last line of each antara rhymes with the mukhda so the mukhda can come back** ([Hindi Wikipedia: नवगीत](https://hi.wikipedia.org/wiki/नवगीत)).
 
-**The title usually sits in the mukhda's first line.** Classic examples where the title is the opening phrase: "Main Zindagi Ka Saath Nibhata Chala Gaya" (*Hum Dono*, 1961, Sahir Ludhianvi), "Aap Ki Nazron Ne Samjha" (*Anpadh*, 1962, Raja Mehdi Ali Khan), "Mera Kuchh Saamaan" (*Ijaazat*, 1987, Gulzar) ([Film Companion](https://www.filmcompanion.in/article/13-hum-dono-top-100-bollywood-albums); [madanmohan.in](https://madanmohan.in/html/Milestone-Films-Anpadh.html); [Wikipedia](https://en.wikipedia.org/wiki/Mera_Kuchh_Saamaan)). Departures exist (songs that open on the antara, songs with two refrains, free verse), and Songs of Yore lists them, but the title-first mukhda is the default.
+**The title usually sits in the mukhda's first line.** Classic examples where the title is the opening phrase: "Main Zindagi Ka Saath Nibhata Chala Gaya" (*Hum Dono*, 1961, Sahir Ludhianvi), "Aap Ki Nazron Ne Samjha" (*Anpadh*, 1962, Raja Mehdi Ali Khan), "Mera Kuchh Saamaan" (*Ijaazat*, 1987, Gulzar) ([Film Companion](https://www.filmcompanion.in/article/13-hum-dono-top-100-bollywood-albums); [madanmohan.in](https://madanmohan.in/html/Milestone-Films-Anpadh.html); [Wikipedia](https://en.wikipedia.org/wiki/Mera_Kuchh_Saamaan)). Departures exist (songs that open on the antara, songs with two refrains, free verse), and Songs of Yore lists them, but the title-first mukhda is the common film shape. The default layout below says where this skill puts the title.
 
 **Default layout** (the order is sourced; the line counts are an inference, since no source gives a norm):
-- MUKHDA: 2 to 4 lines, title in line 1, often repeated. With no melody, the title's own words are in line 1's text, not reached in line 2; with a melody, the title goes on the most prominent phrase ([SKILL.md](SKILL.md#workflow), step 3).
+- MUKHDA: 2 to 4 lines, often repeated. With no melody, the title's own words appear in the text of line 1; a sentence that starts in line 1 and reaches the title in line 2 does not count. With a melody, the title goes on the most prominent phrase: the highest held note, or the phrase that returns ([SKILL.md](SKILL.md#workflow), step 3).
 - ANTARA 1: 4 to 6 lines on a new tune; the last line is the connector that rhymes with the mukhda.
 - MUKHDA again.
 - ANTARA 2: **the same tune as antara 1**, so the same number of lines, the same syllables per line and the same rhyme scheme as antara 1. This follows from the antaras sharing one tune.
@@ -28,10 +28,10 @@ Contents:
 
 Each antara develops the mukhda's idea rather than starting a new topic.
 
-(example) A mukhda and the connector that brings it back:
+(example) A mukhda's opening lines and the connector that brings them back:
 - ताक पे रेडियो / जमी हुई धूल
 - taak pe re-di-yo / ja-mee hu-ee dhool
-- "The radio in the wall niche / the dust settled on it"
+- "The radio in the wall niche / settled dust"
 - antara's last line: कौन-सा गाना था, गए हम भूल · kaun-saa gaa-naa thaa, ga-e ham bhool · "which song was it? we've forgotten"
 
 भूल rhymes with धूल on the root (-ool), so the ear expects the mukhda to return.
@@ -167,7 +167,7 @@ In Urdu scansion, a consonant left after a long vowel stands as its own short (r
 **Root rhyme beats suffix rhyme.** From strong to weak (this ranking is an inference from the qafiya rules, not a sourced scale):
 1. Two content words that rhyme on the root: नमक/चमक, आग/जाग.
 2. A rhyme that runs through the stem, as in उबलती/फिसलती (-altee).
-3. Near rhyme (Rekhta's "close" and "open" types below). Ghazal practice accepts it; in a song it never fills a planned rhyme position. There, strip the radif, the grammatical ending and any derivational ending (the -ी of गर्मी · gar-mee · heat), and what is left must rhyme.
+3. Near rhyme (Rekhta's "close" and "open" types below). Ghazal practice accepts it. In a mukhda, an antara or a sung hook it never fills a planned rhyme position: there, strip the radif, the grammatical ending and any derivational ending (the -ी of गर्मी · gar-mee · heat), and what is left must rhyme. A rap verse also counts a vowel-sequence match over two or more syllables that includes a content word's stem ([hinglish-and-rap.md](hinglish-and-rap.md#rap-verse-craft); [SKILL.md](SKILL.md#the-craft-checklist), item 9).
 4. Only a grammatical ending matches: (example) टहलता है / सोता है (ta-hal-taa hai / so-taa hai, "strolls / sleeps"). Strip the radif है and the ending -ता, and nothing is left that rhymes.
 
 Three things are **not rhymes**, and a draft that claims them as rhymes is wrong:
@@ -183,7 +183,7 @@ Three things are **not rhymes**, and a draft that claims them as rhymes is wrong
 | Close | -oge | ख़रीदोगे, चाहोगे, भिगोगे | kha-ree-do-ge, chaa-ho-ge, bhi-go-ge |
 | Open | -ee | सादगी, हँसी, बेख़ुदी | saad-gee, ha~-see, be-khu-dee |
 
-Rekhta's rule: "The same type of qaafiyaa (exact or close or open) that is used in the matla should follow in the rest of the misras." For a song, that means the rhyme the mukhda sets, every antara keeps. At a planned rhyme position the rhyme is exact on what is left after stripping (above); the close and open types are for lines off those positions, and the sheet does not list them as rhymes. Vowel length is part of the rhyme: -ि (i) does not rhyme with -ी (ee).
+Rekhta's rule: "The same type of qaafiyaa (exact or close or open) that is used in the matla should follow in the rest of the misras." For a song, that means the rhyme the mukhda sets, every antara keeps. At a planned rhyme position in a mukhda, an antara or a sung hook, the rhyme is exact on what is left after stripping (above); the close and open types are for lines off those positions, and the sheet does not list them as rhymes. A rap verse follows the rule in item 3. Vowel length is part of the rhyme: -ि (i) does not rhyme with -ी (ee).
 
 **Keep the rhyme for the whole song.** In one practitioner's fine-tuning of language models on ghazals, the refrain was kept in 98% of opening couplets and the rhyme word in 88%: "Qafiya is consistently harder than radif because it's linguistic" ([Uday Kamath](https://udaykamath.substack.com/p/teaching-language-models-urdu-poetry), one practitioner). A songwriter testing AI tools reports lyric models "lose the pattern after two or three couplets" ([Abhishek Chaudhary](https://abhishekchaudhary.com/blog/suno-udio-hindi-songwriters-producer-view), one practitioner). Check the last antara's rhyme as carefully as the mukhda's. `fit_check.py` lists line endings by rhythm letter so you can compare them, but it leaves the judgement to you ("judge the rhyme yourself").
 
