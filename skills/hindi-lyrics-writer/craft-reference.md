@@ -86,10 +86,10 @@ Same-rhythm lines (openings/endings)
 ```
 
 Two fixes, one for each kind of held-note check:
-- P2 holds है, on the hook's peak. It sounds fine but means nothing; rewrite so a content word gets the hold: ज-मी हु-ई धूल (ja-mee hu-ee dhool, "the dust settled on it"). Its light opening ज now matches P4's सु, so the B lines also agree at both ends.
+- P2 holds है, on the hook's peak. It sounds fine but means nothing; rewrite so a content word gets the hold: ज-मी हु-ई धूल (ja-mee hu-ee dhool, "settled dust"). Its light opening ज now matches P4's सु, so the B lines also agree at both ends.
 - P3 ends on a stop on a held note. Reorder so a long vowel takes it: शा-यद बज उ-ठे (shaa-yad baj u-the, "perhaps it will start playing"). शायद moves to the two medium notes at the start, and the hold goes to the verb.
 
-The rerun lists all four holds under "holds well" and reports that "lines that share a letter match at their openings and endings". Glosses: "The radio in the wall niche / the dust settled on it / perhaps it will start playing / every morning's rule." धूल/उसूल rhyme on the root (-ool). Adding one word, ताक पे वो रेडियो, gives exit 1 and "P1 (line 1): 6 syllables for 5 notes".
+The rerun lists all four holds under "holds well" and reports that "lines that share a letter match at their openings and endings". Glosses: "The radio in the wall niche / settled dust / perhaps it will start playing / the morning's rule." धूल/उसूल rhyme on the root (-ool). Adding one word, ताक पे वो रेडियो, gives exit 1 and "P1 (line 1): 6 syllables for 5 notes".
 
 ### Absorbing mismatches
 
@@ -167,7 +167,7 @@ In Urdu scansion, a consonant left after a long vowel stands as its own short (r
 **Root rhyme beats suffix rhyme.** From strong to weak (this ranking is an inference from the qafiya rules, not a sourced scale):
 1. Two content words that rhyme on the root: नमक/चमक, आग/जाग.
 2. A rhyme that runs through the stem, as in उबलती/फिसलती (-altee).
-3. Near rhyme (Rekhta's "close" and "open" types below). Ghazal practice accepts it. In a mukhda, an antara or a sung hook it never fills a planned rhyme position: there, strip the radif, the grammatical ending and any derivational ending (the -ी of गर्मी · gar-mee · heat), and what is left must rhyme. A rap verse also counts a vowel-sequence match over two or more syllables that includes a content word's stem ([hinglish-and-rap.md](hinglish-and-rap.md#rap-verse-craft); [SKILL.md](SKILL.md#the-craft-checklist), item 9).
+3. Near rhyme (Rekhta's "close" and "open" types below). Ghazal practice accepts it. In a mukhda, an antara or a sung hook it never fills a planned rhyme position: there, strip the radif, the grammatical ending and any derivational ending (the -ी of गर्मी · gar-mee · heat), and what is left must rhyme. A rap verse also counts a vowel match at the line end, after stripping a verb's inflectional ending: verb stems must rhyme (बढ़ता/चढ़ता · badh-taa/chadh-taa · grows/climbs), and a noun or adjective matches the vowels of its last two or more syllables, nasality ignored (गद्दा/अड्डा · gad-daa/ad-daa · mattress/hangout). The rule is in [SKILL.md](SKILL.md#the-craft-checklist), item 9; see also [hinglish-and-rap.md](hinglish-and-rap.md#rap-verse-craft).
 4. Only a grammatical ending matches: (example) टहलता है / सोता है (ta-hal-taa hai / so-taa hai, "strolls / sleeps"). Strip the radif है and the ending -ता, and nothing is left that rhymes.
 
 Three things are **not rhymes**, and a draft that claims them as rhymes is wrong:

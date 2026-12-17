@@ -75,7 +75,7 @@ The status column below is an editorial judgement drawn from the corpus counts, 
 
 ### Taken images
 
-The everyday, modern props in this skill's own worked-example lyrics are taken: the worked fit and the before/after fixes in [examples.md](examples.md), and the example lines in [craft-reference.md](craft-reference.md) and [hinglish-and-rap.md](hinglish-and-rap.md). So is every prop on this list. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image:
+Every everyday, modern prop in a line this skill marks "(example)", in any of its files, is taken (every Hindi line in [examples.md](examples.md) is one). So is every prop on this list. Writers who read this skill reach for these first, so they turn up in song after song. Never make one of them the song's title or its central image:
 - छाता, छतरी · chhaa-taa, chhat-ree · umbrella
 - चाय · chaay · tea, the tea stall
 - फ़ोन · fon · phone, a phone screen lighting up
@@ -85,7 +85,7 @@ The everyday, modern props in this skill's own worked-example lyrics are taken: 
 - बत्ती गुल · bat-tee gul · power cut
 - टिफ़िन · ti-fin · tiffin box
 
-"It's on the under-used list" is not a reason. That list says what film songs lack, not what is still free here. Take the object from this song's situation: the one this character owns and no example in this skill names.
+"It's on the under-used list" is not a reason to use a taken prop. That list says what film songs lack, not what this skill leaves free. An under-used item that no "(example)" line uses and the list above doesn't name stays free. Take the object from this song's situation: the one this character owns.
 
 A word the request names, or the plain Hindi for what it names, is never taken: बारिश · baa-rish · rain, when the user asks for a monsoon song; the city they say they moved to. The ban covers the props you choose.
 
