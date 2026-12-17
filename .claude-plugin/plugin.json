@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "hindi-lyrics-writer",
+  "version": "0.1.0",
+  "description": "Writes Hindi and Hinglish song lyrics fitted to a melody: one syllable per note, singable held notes, real rhyme and idiomatic Hindustani. Also writes rap verses and mukhdas from an idea, and reviews existing lyrics.",
+  "author": {
+    "name": "cartmancodes",
+    "url": "https://github.com/cartmancodes"
+  },
+  "homepage": "https://github.com/cartmancodes/hindi-lyrics-writer-skills",
+  "repository": "https://github.com/cartmancodes/hindi-lyrics-writer-skills",
+  "license": "MIT",
+  "keywords": ["hindi", "lyrics", "songwriting", "hinglish", "rap", "bollywood", "midi"]
+}
