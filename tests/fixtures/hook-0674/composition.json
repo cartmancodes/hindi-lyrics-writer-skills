@@ -1,0 +1,30 @@
+{
+  "manifest_version": 1,
+  "scale": "C:major",
+  "progression": [
+    "Fmaj7",
+    "G7",
+    "Em7",
+    "Am7"
+  ],
+  "bars_per_chord": 2,
+  "tempo_bpm": 102.0,
+  "style": "fingerstyle",
+  "seed": 1215674,
+  "seed_used": 1215674,
+  "tuning": "EADGBE",
+  "composer_version": 8,
+  "sound": "soundfont",
+  "candidates": 200,
+  "chosen_candidate": 165,
+  "score": 3.999997554482586,
+  "final_fallback": false,
+  "identity_misses": [],
+  "rank_audio": false,
+  "audio_scores": null,
+  "melody_model": null,
+  "melody_model_seconds": null,
+  "melody_engine": "tune",
+  "melody_pick": "phrase",
+  "phrase_model": "9070f033c2b2"
+}

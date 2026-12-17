@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "hindi-lyrics-writer-skills",
+  "description": "The hindi-lyrics-writer skill: Hindi song lyrics fitted to melodies.",
+  "owner": {
+    "name": "cartmancodes",
+    "url": "https://github.com/cartmancodes"
+  },
+  "plugins": [
+    {
+      "name": "hindi-lyrics-writer",
+      "source": "./",
+      "description": "Writes Hindi and Hinglish song lyrics fitted to a melody, writes rap verses and mukhdas from an idea, and reviews existing lyrics."
+    }
+  ]
+}
