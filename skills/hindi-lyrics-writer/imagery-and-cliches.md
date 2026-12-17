@@ -93,7 +93,7 @@ Traditional images from the [image bank](#image-bank) are not taken, even where 
 
 ### Seven ways to update an old image
 
-Images stay alive when they are concrete props in a specific situation, and go stale when they are stacked as background mood. These seven moves are an editorial list built from the sourced models named under each.
+An old image still works when it is one object doing something in a scene the listener can picture; piled up as atmosphere, it goes dead. These seven moves are an editorial list built from the sourced models named under each.
 
 1. **Invert it.** Make the image do the opposite of its usual job.
    - (example) बारिश आई तो तू छत से उतर गई · baa-rish aa-ee to too chhat se u-tar ga-ee · "the rain came, and you went down off the terrace" (the rain separates instead of uniting)
@@ -123,7 +123,7 @@ Use at most one traditional image per song as an anchor, plus one or two concret
 
 A cliché fails when it does the work the situation should be doing. One familiar word in the hook is fine. A verse built of them is not.
 
-**Saturated words.** Never let these carry the weight of a line: दिल (dil), प्यार (pyaar), इश्क़ (ishq), मोहब्बत (mo-hab-bat), जान (jaan), नज़र (na-zar), ज़िंदगी (zin-da-gee), चाँद (chaand), दीवाना (dee-vaa-naa). The first group is sourced (corpus, Grover, Naik, Gulzar's moon). The romantic stock that follows is compiled from common practice, with no frequency data: सनम (sa-nam, "beloved"), क़सम (qa-sam, "vow"), इंतज़ार (in-ta-zaar, "waiting"), तन्हाई (tan-haa-ee, "loneliness"), जुदाई (ju-daa-ee, "separation"), धड़कन (dhad-kan, "heartbeat"), साँसें (saan-sen, "breaths"), ख़्वाब (khvaab, "dream"), मंज़िल (man-zil, "destination"), आसमान (aas-maan, "sky"), आँसू (aan-soo, "tears"), दर्द (dard, "pain"), ग़म (gham, "sorrow"), सुकून (su-koon, "peace"), and the monsoon set सावन (saa-van, "monsoon month"), बारिश (baa-rish, "rain"), बादल (baa-dal, "cloud"), भीगना (bheeg-naa, "to get soaked").
+**Saturated words.** Never let these carry the weight of a line: दिल (dil, "heart"), प्यार (pyaar, "love"), इश्क़ (ishq, "passion"), मोहब्बत (mo-hab-bat, "love"), जान (jaan, "life, darling"), नज़र (na-zar, "gaze"), ज़िंदगी (zin-da-gee, "life"), चाँद (chaand, "moon"), दीवाना (dee-vaa-naa, "crazy in love"). The first group is sourced (corpus, Grover, Naik, Gulzar's moon). The romantic stock that follows is compiled from common practice, with no frequency data: सनम (sa-nam, "beloved"), क़सम (qa-sam, "vow"), इंतज़ार (in-ta-zaar, "waiting"), तन्हाई (tan-haa-ee, "loneliness"), जुदाई (ju-daa-ee, "separation"), धड़कन (dhad-kan, "heartbeat"), साँसें (saan-sen, "breaths"), ख़्वाब (khvaab, "dream"), मंज़िल (man-zil, "destination"), आसमान (aas-maan, "sky"), आँसू (aan-soo, "tears"), दर्द (dard, "pain"), ग़म (gham, "sorrow"), सुकून (su-koon, "peace"), and the monsoon set सावन (saa-van, "monsoon month"), बारिश (baa-rish, "rain"), बादल (baa-dal, "cloud"), भीगना (bheeg-naa, "to get soaked").
 
 **Stock phrases** (compiled): दिल तोड़ना (dil tod-naa, "break a heart"), पहली नज़र (pah-lee na-zar, "first sight"), तेरे बिना (te-re bi-naa, "without you"), सात जनम (saat ja-nam, "seven lifetimes"), चाँद-तारे तोड़ लाना (chaand-taa-re tod laa-naa, "bring down the moon and stars"), तू ही मेरी दुनिया (too hee me-ree du-ni-yaa, "you are my world"), पल पल (pal pal, "every moment").
 
@@ -204,8 +204,8 @@ Grover said he was struck by "the simple yet evocative metaphor of 'rail'".
 
 **Tell, then show** (all lines are (example)):
 - Tell: मुझे तुमसे बहुत प्यार है · mu-jhe tum-se ba-hut pyaar hai · "I love you very much"
-  Show: तू सीढ़ियाँ उतरे तो मैं क़दम गिनता हूँ · too see-dhi-yaan ut-re to main qa-dam gin-taa hoon · "when you go down the stairs, I count your steps"
-- Tell: बहुत अकेला हूँ · ba-hut a-ke-laa hoon · "I'm very lonely"
+  Show: तू सीढ़ियाँ उतरे तो मैं क़दम गिनता हूँ · too see-dhi-yaan ut-re to main qa-dam gin-taa hoon · "when you go down the stairs, I count your steps" (m.)
+- Tell: बहुत अकेला हूँ · ba-hut a-ke-laa hoon · "I'm very lonely" (m.)
   Show: रिमोट मेरे पास रहता है, अब कोई झगड़ा नहीं होता · ri-mot me-re paas rah-taa hai, ab ko-ee jhag-daa na-hin ho-taa · "the remote stays with me now; there are no more fights"
 
 **Run these tests on every line** (an editorial synthesis of the sources above):

@@ -27,7 +27,7 @@ Contents:
 | intransitive idiom | the idiom's own noun, not the person | उसका कलेजा फट गया · us-kaa ka-le-jaa phat ga-yaa · "her heart burst with grief"; मेरी हिम्मत टूट गई · me-ree him-mat toot ga-ee · "my courage broke" | उसकी कलेजा फट गई |
 
 Even published idiom lists slip here. SuccessCDS's example for आँखों में चर्बी छाना reads चर्बी छा गया; चर्बी (char-bee, "fat") is feminine, so it should be छा गई ([SuccessCDS](https://www.successcds.net/hindi/312-muhavare-arth-udaharan-vakya)). Genders behind the most common slips (standard grammar):
-- masculine: दिल (dil, heart), जी (jee, heart, spirit), कलेजा (ka-le-jaa, liver, the gut's courage), होश (hosh, senses), कान (kaan, ear), सिर (sir, head), मुँह (mu~h, mouth, face)
+- masculine: दिल (dil, heart), जी (jee, heart, spirit), कलेजा (ka-le-jaa, liver; the heart, in idioms), होश (hosh, senses), कान (kaan, ear), सिर (sir, head), मुँह (mu~h, mouth, face)
 - feminine: आँख (aankh, eye), नाक (naak, nose, face), जान (jaan, life), नज़र (na-zar, gaze), धूल (dhool, dust), आग (aag, fire), दाल (daal, lentils), बात (baat, matter, word), हिम्मत (him-mat, courage)
 
 **Verb pairs that flip meaning.** The same noun with a different verb or voice can mean the opposite:
@@ -56,7 +56,7 @@ Each idiom stays word-perfect, and the shared noun आँखें makes the rev
 | piece of cake | केक का टुकड़ा | बाएँ हाथ का खेल · baa-en haath kaa khel · "a left-hand game" | standard idiom |
 | on cloud nine | नौवें बादल पर | ख़ुशी से सातवें आसमान पर होना · khu-shee se saat-ven aas-maan par ho-naa · "to be in the seventh sky with joy" | general usage |
 
-Say the joy: दिमाग़ सातवें आसमान पर होना (di-maag saat-ven aas-maan par ho-naa, "the mind in the seventh sky") means being arrogant, not happy.
+Say the joy: दिमाग़ सातवें आसमान पर होना (di-maagh saat-ven aas-maan par ho-naa, "the mind in the seventh sky") means being arrogant, not happy.
 
 **Checklist for every idiom in a draft:**
 1. Word-perfect, with no synonym or English swap and the noun's number unchanged.

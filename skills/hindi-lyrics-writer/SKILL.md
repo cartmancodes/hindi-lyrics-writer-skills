@@ -25,17 +25,20 @@ The songwriter's ear is the final judge. Say what you checked and how; never cla
 Paths are relative to this skill's base directory, written here as `<skill-dir>`. Always run the scripts through the interpreter, never by bare path. They need Python 3.9+ and nothing else.
 
 ```bash
-python3 <skill-dir>/scripts/melody_map.py SOURCE [--production RENDER.json] --json > map.json
-python3 <skill-dir>/scripts/fit_check.py map.json lyric.txt
+python3 <skill-dir>/scripts/melody_map.py SOURCE [--production RENDER.json]
+python3 <skill-dir>/scripts/fit_check.py SOURCE lyric.txt
 ```
+
+Give both scripts the same SOURCE; `fit_check.py` builds the map itself, so no file is redirected and nothing depends on the shell's encoding.
 
 **`melody_map.py SOURCE`** reads a take folder, its parent (when it holds one take) or a `.mid` file.
 - Without `--json` it prints the map for reading: key, tempo, bars, chords per bar when `composition.json` is present, then each phrase with its syllable count, a rhythm letter, and per note its bar and beat, length in beats, length class (`short`, `medium`, `long`, `held`), `strong` beat and pitch. Phrases that share a letter share a rhythm.
 - `--production RENDER.json` adds the pop-rap form: each section's bars, what it carries, and a rap syllable budget per bar for the verse (relaxed 8, typical 12, dense 16).
-- `--track NAME|INDEX` picks the melody track if the guess is wrong (the output says which track it chose and why). `--phrase-bars N` forces phrase length.
-- Read the text form once, then keep the `--json` form for `fit_check.py`.
+- `--track NAME|INDEX` picks the melody track if the guess is wrong (the output says which track it chose and why). `--phrase-bars N` cuts phrases every N bars instead of at rests and held notes.
+- **A phrase longer than 4 bars** gets a warning: the tune has no rest or held note between its lines, so they ran together. Rerun with `--phrase-bars 2` (or 4, if a sung line is that long), check that each phrase now ends where a singer would breathe, and pass the same `--phrase-bars` to every later run of `melody_map.py`. `fit_check.py` takes no such flag, so save that map with `--json` (below) and check against it.
+- `--json` prints the map as JSON. To keep it as a file, `melody_map.py SOURCE --json > map.json`; `fit_check.py` accepts `map.json` in place of SOURCE, in UTF-8 or in the UTF-16 that Windows PowerShell 5.1's `>` writes.
 
-**`fit_check.py MAP.json|SOURCE LYRIC.txt`** checks a lyric file against the map (it also accepts the take folder or `.mid` directly).
+**`fit_check.py SOURCE|MAP.json LYRIC.txt`** checks a lyric file against the map.
 
 The lyric file holds one line per phrase:
 
@@ -46,11 +49,11 @@ P2: बँध ग-या सा-मान
 # comments and blank lines are skipped
 ```
 
-- `P1:` labels are optional; `[Mukhda]`-style headers and `#` comments are skipped.
+- `P1:` labels are optional, but labelled or not, every phrase gets exactly one line. `[Mukhda]`-style headers and `#` comments are skipped.
 - Split syllables with `-` inside a word and spaces between words. Split the **spoken** form, after schwa deletion: सम-झा (sam-jhaa), not स-म-झा; धड़-कन (dhad-kan), not ध-ड़-क-न.
 - `_` is one more note carrying the previous syllable (a melisma): `शाम_` fills two notes.
 
-Exit codes: **0** every line fits its phrase; **1** a syllable count is wrong, or the number of lines differs from the number of phrases; **2** an input error (a bad path, an unreadable file).
+Exit codes: **0** every phrase has one line and every line fits it; **1** the lyric does not fit: a syllable count is wrong, the number of lines differs from the number of phrases, a label names no phrase, some lines are labelled and some are not, or, with labels, a phrase has no line or two lines share a label; **2** an input error (a bad path, a file that is not UTF-8 or UTF-16 text).
 
 Only the count can fail a lyric. The rest of the output is advisory, to read by ear:
 - **Held notes**, sorted into "holds well" and "sing it to check";
@@ -65,7 +68,7 @@ Write the lyric file in Devanagari and trust that reading. A Roman file can weig
 ## Workflow
 
 1. **Find the input.**
-   - A take folder or MIDI file: run `melody_map.py`.
+   - A take folder or MIDI file: run `melody_map.py`. If it warns that a phrase spans more than 4 bars, rerun with `--phrase-bars` ([Running the scripts](#running-the-scripts)).
    - A pop-rap render JSON: `melody_map.py` cannot read the JSON itself (it exits 2). Find the take's `composition.mid`: with music-decoder it sits under `takes/<hook>/`. Run `melody_map.py TAKE --production RENDER.json` and note the form. No take: see [A render without its take](#a-render-without-its-take).
    - Lyrics to review: read them, and map their melody if there is one.
    - Only a concept: no map.
@@ -107,7 +110,9 @@ Write the lyric file in Devanagari and trust that reading. A Roman file can weig
 
 The render JSON holds `metadata.sections`, `tempo_bpm` and `duration_s`, but no bar counts and no melody. Work the form out yourself:
 - Bars in the song = `(duration_s − 3) × tempo_bpm / 240` (4/4). The render ends with about 3 s of tail; subtract it before counting, or a fast song rounds to the wrong P.
-- music-decoder's pop-rap form is Intro 8, Hook P, Verse P, Hook P, Outro 4, where P is the whole number of melody passes closest to 16 bars: 16 for a 4- or 8-bar melody, 12 for a 12-bar one. So P ≈ (bars − 12) / 3, rounded to the nearest whole number. For example, 144.3 s at 102 bpm is (144.3 − 3) × 102 / 240 = 60.05 bars, so P = 16.
+- music-decoder's pop-rap form is Intro, Hook P, Verse P, Hook P, Outro 4, where P is the whole number of melody passes closest to 16 bars: 16 for a 4- or 8-bar melody, 12 for a 12-bar one. The intro is 8 bars on the trap beat and 4 on the boom-bap beat.
+- If `metadata.beat` is `boom-bap`, the intro is 4 and P = (bars − 8) / 3. Otherwise (`trap`, or an older render with no `beat`), work out both P = (bars − 12) / 3 and P = (bars − 8) / 3, and take the one that lands within about 0.1 of a whole number; its intro is 8 or 4.
+- For example, 144.3 s at 102 bpm is (144.3 − 3) × 102 / 240 = 60.05 bars: (60.05 − 12) / 3 = 16.02, so Intro 8 and P = 16 ((60.05 − 8) / 3 = 17.35 is not whole). And 155.85 s at 88 bpm is 56.04 bars: (56.04 − 8) / 3 = 16.01, so Intro 4 and P = 16, where the Intro 8 reading gives 14.68.
 - The verse budget is P bars at 8 (relaxed), 12 (typical) or 16 (dense) syllables a bar.
 - With no melody, the hook is written in a steady meter, as in concept mode, and can't be fitted until the take turns up.
 
@@ -153,7 +158,7 @@ For AI singers: give the Devanagari lines; <any per-word respellings>
 | 9 | At most one traditional image as an anchor, turned by one of the seven moves | [imagery-and-cliches.md: Seven ways](imagery-and-cliches.md#seven-ways-to-update-an-old-image) |
 | 10 | Compose in everyday Hindustani at one register; never translate an English draft | [craft-reference.md: Register](craft-reference.md#register) |
 | 11 | Every first-person verb agrees with the singer's gender; ने-perfectives agree with the object | [craft-reference.md: Grammar](craft-reference.md#grammar) |
-| 12 | One address level per section; every imperative and possessive matches तू, तुम or आप | [craft-reference.md: Grammar](craft-reference.md#grammar) |
+| 12 | One address level per section; every imperative and possessive matches तू, तुम or आप. One exception: in a street register, तुम may take तेरा/तेरी (te-raa/te-ree, "your") as its possessive; never in a formal one, and never for an imperative | [craft-reference.md: Grammar](craft-reference.md#grammar) |
 | 13 | Idioms word-perfect: frozen nouns, inflecting verb, no blends, no English idiom carried across | [idioms.md: Rules](idioms.md#rules) |
 | 14 | English only in the slots where the persona would say it; Hindi grammar stays the frame | [hinglish-and-rap.md: Code-switching](hinglish-and-rap.md#code-switching) |
 | 15 | Rap: one line per bar, counted against the budget, rhymes on content words, a place and a narrator | [hinglish-and-rap.md: Rap verse craft](hinglish-and-rap.md#rap-verse-craft) |
@@ -170,12 +175,12 @@ Run this in step 5, on every line, after `fit_check.py` exits 0. Write down what
 1. **Fit, quoted.** Paste the `fit_check.py` result. Any "sing it to check" hold: sing it, then keep it or change it, and say which.
 2. **Peak and holds.** List the word on the highest held note and on every hold. Is each a content word? With a melody: is the hook or title on the most prominent phrase? With no melody: are the title's own words in the text of mukhda line 1?
 3. **Gender.** Every first-person verb and self-description matches the singer (or the line is neutral and flagged). Every noun's adjective, possessive and participle agrees with it; after ने, the verb follows the object.
-4. **Address.** One of तू/तुम/आप per section; every imperative and possessive checked against it. A group takes तुम forms.
+4. **Address.** One of तू/तुम/आप per section; every imperative and possessive checked against it (in a street register only, तुम with तेरा passes, rule 12). A group takes तुम forms.
 5. **Other grammar.** Future is not subjunctive; न after an imperative urges, so forbid with मत; no copula tense clash (कल … है).
 6. **Register.** One dominant register; any word that jumps register has a reason. No textbook शुद्ध Hindi in a pop song. Nothing reads as translated English.
 7. **Idioms.** Each one word-perfect, the verb agreeing, no blend, no calque, and the meaning right in Hindi (not the English sense).
 8. **Clichés.** Check every content word against the saturated list, the stock phrases and the rhyme chains in [imagery-and-cliches.md](imagery-and-cliches.md#clichés). One familiar word in the hook is allowed; a cliché pair at the rhyme is not.
-9. **Rhyme.** For each rhyme pair, strip the repeated tail (the radif), then any grammatical ending, then any derivational ending (गर्मी/सर्दी · gar-mee/sar-dee · heat/cold: strip -ी and garm/sard is left). If nothing left rhymes, it is not a rhyme. This test binds the mukhda, the antaras and a sung hook. At the rhyme positions you planned there, rewrite until it rhymes, or drop that position from the rhyme plan and say plainly that those lines are unrhymed. "Near rhyme, flagged" is not a third choice. "The contrast is the point" and "it's a familiar pair" do not make it a rhyme, and telling the user which pair to change is not a rewrite. Every antara rhymes at the same positions, by the same test. **In a rap verse**, a line-end rhyme also counts by vowel match. Strip the radif and any auxiliary (है, था). Strip a verb's inflectional ending too (-ता, -ती, -ते, -ना, -कर, -एगा and the like); the stems that remain must rhyme. बढ़ता/चढ़ता · badh-taa/chadh-taa · grows/climbs counts (badh/chadh); बढ़ता/चलता · badh-taa/chal-taa · grows/walks does not (badh/chal), so the -ता है ban holds in rap too. A noun or adjective keeps its final vowel, and the vowels of its last two or more syllables must match: गद्दा/अड्डा · gad-daa/ad-daa · mattress/hangout counts (a-aa). Ignore nasality: खूँटी/टूटी · khoon-tee/too-tee · peg/broken counts (oo-ee).
+9. **Rhyme.** For each rhyme pair, strip the repeated tail (the radif), then any grammatical ending, then any derivational ending (गर्मी/सर्दी · gar-mee/sar-dee · heat/cold: strip -ी and garm/sard is left). If nothing left rhymes, it is not a rhyme. This test binds the mukhda, the antaras and a sung hook. At the rhyme positions you planned there, rewrite until it rhymes, or drop that position from the rhyme plan and say plainly that those lines are unrhymed. "Near rhyme, flagged" is not a third choice. "The contrast is the point" and "it's a familiar pair" do not make it a rhyme, and telling the user which pair to change is not a rewrite. Every antara rhymes at the same positions, by the same test. **In a rap verse**, a line-end rhyme also counts by vowel match. Strip the radif and any auxiliary (है, था). Strip a verb's inflectional ending too (-ता, -ती, -ते, -ना, -कर, -एगा and the like); the stems that remain must rhyme. बढ़ता/चढ़ता · badh-taa/chadh-taa · grows/climbs counts (badh/chadh); बढ़ता/चलता · badh-taa/chal-taa · grows/walks does not (badh/chal), so the -ता है ban holds in rap too. A noun or adjective keeps its final vowel, and the vowels of its last two or more syllables must match, with nasality ignored: गद्दा/अड्डा · gad-daa/ad-daa · mattress/hangout counts (a-aa), and so does पूँजी/सूजी · poon-jee/soo-jee · capital/semolina (oo-ee). A verb against a noun or adjective: compare the verb's stem with the noun's root, the noun without its final vowel. भागा/आग · bhaa-gaa/aag · ran/fire compares भाग/आग (bhaag/aag) and counts.
 10. **Imagery.** Run the freshness tests: named emotion, camera, guessable rhyme, swap, stock image, voice.
 11. **Echo and shape.** Does the verse or antara develop the hook's idea, and does the antara's last line lead back to the mukhda? Does the mukhda have the shape in step 4: a full sentence with a finite verb, at most two verbless lines, clear heard alone?
 12. **Hinglish** (if any). Each English word sits in a natural slot; no filler *baby*/*love*; no English cluster on a stressed note.

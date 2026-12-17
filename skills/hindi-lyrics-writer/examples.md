@@ -61,6 +61,7 @@ python3 <skill-dir>/scripts/melody_map.py takes/0937/ --production poprap/top02-
 
 ```
 Form (pop-rap; the melody plays 2 times per hook section):
+  (intro length: the form that fits the render's length, 60.1 bars after the tail)
   Intro     8 bars   nothing
   Hook 1   16 bars   mukhda
   Verse    16 bars   rap; syllables per bar relaxed 8 (3.4/s, 128 in all), typical 12 (5.1/s, 192 in all), dense 16 (6.8/s, 256 in all)
@@ -75,11 +76,7 @@ What the map says, read straight off the output:
 - The A phrases start on the downbeat with two medium notes; the B phrases start half a beat late (bar 3 beat 1.5) with two quick notes.
 - The four-line mukhda fills each 16-bar hook twice; the 4-bar outro takes P1 and P2.
 
-Then save the map for the checker:
-
-```bash
-python3 <skill-dir>/scripts/melody_map.py takes/0937/ --json > map.json
-```
+`fit_check.py` takes the same take folder and builds the map itself, so there is no map file to save. (To keep one, `melody_map.py takes/0937/ --json > map.json`, then pass `map.json` in place of the folder.)
 
 ### 2. The brief
 
@@ -113,7 +110,7 @@ P4: घर सू-ना हो-गा
 ```
 
 ```bash
-python3 <skill-dir>/scripts/fit_check.py map.json draft.txt
+python3 <skill-dir>/scripts/fit_check.py takes/0937/ draft.txt
 ```
 
 ```
@@ -194,7 +191,7 @@ strengthen  P4    घर सूना होगा     कल सूना म�
 - मकान is the building, not the home (घर). Without her, the house is just a मकान. The line never says so.
 
 ```bash
-python3 <skill-dir>/scripts/fit_check.py map.json final.txt
+python3 <skill-dir>/scripts/fit_check.py takes/0937/ final.txt
 ```
 
 ```
@@ -326,4 +323,4 @@ On hook 0937's P1 shape (● ● ○ ○ ━━━━):
 - **Before:** आज तू बोल दे सच · aaj too bol de sach · "today, tell the truth"
 - **After:** आज तो तू सच बोल · aaj to too sach bol · "today at least, tell the truth"
 
-`fit_check.py` lists the before's hold under "sing it to check: P1 note 5 सच": a short vowel cut off by a stop, which the singer can't sustain for 3.75 beats. Reordering puts बोल on the hold, and the same check moves it to "holds well". बोल is also the word that matters: the order is "speak".
+`fit_check.py` lists the before's hold under "sing it to check: P1 note 5 सच": a short vowel cut off by a consonant, which the singer can't sustain for 3.75 beats. Reordering puts बोल on the hold, and the same check moves it to "holds well". बोल is also the word that matters: the order is "speak".
